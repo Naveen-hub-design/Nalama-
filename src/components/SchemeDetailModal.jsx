@@ -7,7 +7,16 @@ import {
   ShieldCheck,
   CheckSquare,
   Square,
+  AlertTriangle,
+  AlertCircle,
+  Lock,
 } from 'lucide-react';
+
+const DOC_TYPE_STYLES = {
+  mandatory: 'bg-red-50 text-red-700 border-red-200',
+  conditional: 'bg-amber-50 text-amber-800 border-amber-200',
+  confirm_with_department: 'bg-gray-100 text-gray-700 border-gray-200',
+};
 
 export default function SchemeDetailModal({
   evaluation,
@@ -31,10 +40,14 @@ export default function SchemeDetailModal({
 
   if (!evaluation) return null;
 
-  const { scheme, eligible, reasons } = evaluation;
+  const { scheme, eligibilityState, reasons, missingReasons } = evaluation;
   const docs = scheme.required_documents;
   const doneCount = docs.filter((d) => checkedDocs[d.id]).length;
   const hasCanDoc = docs.some((d) => d.needs_can) || scheme.eligibility_rules.requires_tn_certificate;
+
+  const verStatus = scheme.verification_status || 'verified';
+  const isConflict = verStatus === 'conflicting_sources';
+  const isPending = verStatus === 'pending_verification';
 
   return (
     <div
@@ -61,9 +74,24 @@ export default function SchemeDetailModal({
               >
                 {scheme.level === 'state' ? t.stateLabel : t.centralLabel}
               </span>
-              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-bold text-emerald-700">
-                <ShieldCheck className="h-3 w-3" aria-hidden="true" />
-                {t.modal.lastVerified.replace('{year}', scheme.last_verified)}
+              {isConflict ? (
+                <span className="inline-flex items-center gap-1 rounded-full bg-red-100 px-2.5 py-0.5 text-[11px] font-bold text-red-800">
+                  <AlertTriangle className="h-3 w-3" aria-hidden="true" />
+                  {t.conflictBadge}
+                </span>
+              ) : isPending ? (
+                <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-bold text-amber-900">
+                  <AlertCircle className="h-3 w-3" aria-hidden="true" />
+                  {t.pendingBadge}
+                </span>
+              ) : (
+                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-bold text-emerald-700">
+                  <ShieldCheck className="h-3 w-3" aria-hidden="true" />
+                  {t.verifiedBadge}
+                </span>
+              )}
+              <span className="text-[11px] font-medium text-gray-500">
+                {t.modal.lastVerified.replace('{date}', scheme.last_verified)}
               </span>
             </div>
             <h2
@@ -85,7 +113,29 @@ export default function SchemeDetailModal({
         </div>
 
         {/* Scrollable Content */}
-        <div className="flex-1 space-y-5 overflow-y-auto px-5 py-5">
+        <div className="flex-1 space-y-4 overflow-y-auto px-5 py-5">
+          {/* Verification note / warning */}
+          {scheme.verification_note && (
+            <section
+              className={`rounded-2xl border p-3.5 text-xs leading-relaxed ${
+                isConflict
+                  ? 'border-red-200 bg-red-50 text-red-950'
+                  : isPending
+                    ? 'border-amber-200 bg-amber-50 text-amber-950'
+                    : 'border-emerald-200 bg-emerald-50/60 text-emerald-950'
+              }`}
+            >
+              <div className="flex items-start gap-2">
+                {isConflict || isPending ? (
+                  <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                ) : (
+                  <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700" aria-hidden="true" />
+                )}
+                <span>{scheme.verification_note[lang]}</span>
+              </div>
+            </section>
+          )}
+
           {/* Benefit */}
           <section className="rounded-2xl border border-amber-200 bg-amber-50 p-4">
             <div className="text-xs font-bold uppercase tracking-wide text-amber-800">
@@ -99,16 +149,26 @@ export default function SchemeDetailModal({
             </p>
           </section>
 
-          {/* Why you qualify */}
-          {eligible && reasons[lang].length > 0 && (
+          {/* Department */}
+          {scheme.department && (
             <section>
-              <h3 className="mb-2 text-xs font-bold uppercase tracking-wide text-emerald-700">
-                {t.modal.whyYouQualifyTitle}
+              <h3 className="mb-1 text-xs font-bold uppercase tracking-wide text-gray-500">
+                {t.modal.departmentTitle}
               </h3>
-              <ul className="space-y-1.5 rounded-2xl border border-emerald-200 bg-emerald-50/70 p-3.5">
+              <p className="text-sm font-semibold text-gray-800">{scheme.department[lang]}</p>
+            </section>
+          )}
+
+          {/* Preliminary Assessment Reasons */}
+          {(reasons[lang].length > 0 || missingReasons[lang].length > 0) && (
+            <section>
+              <h3 className="mb-2 text-xs font-bold uppercase tracking-wide text-[#0F5C5C]">
+                {t.modal.whyYouQualifyTitle} · {t.states[eligibilityState]}
+              </h3>
+              <ul className="space-y-1.5 rounded-2xl border border-teal-200 bg-teal-50/50 p-3.5">
                 {reasons[lang].map((reason, idx) => (
                   <li
-                    key={idx}
+                    key={`r-${idx}`}
                     className="flex items-start gap-2 text-sm font-medium text-emerald-950"
                   >
                     <CheckCircle2
@@ -118,19 +178,57 @@ export default function SchemeDetailModal({
                     <span>{reason}</span>
                   </li>
                 ))}
+                {missingReasons[lang].map((msg, idx) => (
+                  <li
+                    key={`m-${idx}`}
+                    className="flex items-start gap-2 text-sm font-medium text-amber-950"
+                  >
+                    <AlertCircle
+                      className="mt-0.5 h-4 w-4 shrink-0 text-amber-600"
+                      aria-hidden="true"
+                    />
+                    <span>{msg}</span>
+                  </li>
+                ))}
               </ul>
             </section>
           )}
 
           {/* Eligibility Notes */}
           <section>
-            <h3 className="mb-1.5 text-xs font-bold uppercase tracking-wide text-gray-500">
+            <h3 className="mb-1 text-xs font-bold uppercase tracking-wide text-gray-500">
               {t.modal.eligibilityTitle}
             </h3>
             <p className="text-sm leading-relaxed text-gray-700">
               {scheme.eligibility_notes[lang]}
             </p>
           </section>
+
+          {/* Exclusions */}
+          {scheme.exclusions?.[lang]?.length > 0 && (
+            <section>
+              <h3 className="mb-1.5 text-xs font-bold uppercase tracking-wide text-red-700">
+                {t.modal.exclusionsTitle}
+              </h3>
+              <ul className="list-disc space-y-1 pl-5 text-sm leading-relaxed text-gray-700">
+                {scheme.exclusions[lang].map((ex, idx) => (
+                  <li key={idx}>{ex}</li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          {/* Application Process */}
+          {scheme.application_process && (
+            <section>
+              <h3 className="mb-1 text-xs font-bold uppercase tracking-wide text-gray-500">
+                {t.modal.processTitle}
+              </h3>
+              <p className="text-sm leading-relaxed text-gray-700">
+                {scheme.application_process[lang]}
+              </p>
+            </section>
+          )}
 
           {/* Interactive Required Documents Checklist */}
           <section>
@@ -148,6 +246,7 @@ export default function SchemeDetailModal({
             <div className="space-y-2">
               {docs.map((doc) => {
                 const isChecked = Boolean(checkedDocs[doc.id]);
+                const reqType = doc.requirement_type || 'mandatory';
                 return (
                   <button
                     key={doc.id}
@@ -179,16 +278,28 @@ export default function SchemeDetailModal({
                       >
                         {doc[lang]}
                       </div>
-                      {doc.needs_can && (
-                        <span className="mt-1 inline-flex items-center rounded-md bg-teal-100 px-2 py-0.5 text-[10px] font-bold text-[#0F5C5C]">
-                          {t.modal.needsCanBadge}
+                      <div className="mt-1 flex flex-wrap gap-1.5">
+                        <span
+                          className={`inline-flex items-center rounded-md border px-2 py-0.5 text-[10px] font-bold ${DOC_TYPE_STYLES[reqType] || DOC_TYPE_STYLES.mandatory}`}
+                        >
+                          {t.modal.docTypes[reqType] || reqType}
                         </span>
-                      )}
+                        {doc.needs_can && (
+                          <span className="inline-flex items-center rounded-md bg-teal-100 px-2 py-0.5 text-[10px] font-bold text-[#0F5C5C]">
+                            {t.modal.needsCanBadge}
+                          </span>
+                        )}
+                      </div>
                     </div>
                   </button>
                 );
               })}
             </div>
+
+            <p className="mt-2.5 flex items-center gap-1.5 text-[11px] font-medium text-gray-500">
+              <Lock className="h-3.5 w-3.5 shrink-0 text-[#0F5C5C]" aria-hidden="true" />
+              <span>{t.modal.privacyReminder}</span>
+            </p>
           </section>
 
           {/* CAN Number / e-Sevai Tip */}
@@ -214,6 +325,19 @@ export default function SchemeDetailModal({
                 </div>
               </div>
             </section>
+          )}
+
+          {/* Evidence Link */}
+          {scheme.evidence_url && scheme.evidence_url !== scheme.source_url && (
+            <a
+              href={scheme.evidence_url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0F5C5C] underline underline-offset-2"
+            >
+              <span>{t.modal.evidenceLink}</span>
+              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
           )}
         </div>
 

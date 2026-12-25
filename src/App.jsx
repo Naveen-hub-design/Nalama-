@@ -5,6 +5,7 @@ import {
   ChevronDown,
   ChevronUp,
   CheckCircle2,
+  HelpCircle,
   SearchX,
 } from 'lucide-react';
 import schemesData from './data/schemes.json';
@@ -12,6 +13,7 @@ import { translations } from './data/translations';
 import { matchSchemes } from './utils/matchingEngine';
 import Header from './components/Header';
 import StepWizard from './components/StepWizard';
+import FollowUpPanel from './components/FollowUpPanel';
 import SchemeCard from './components/SchemeCard';
 import SchemeDetailModal from './components/SchemeDetailModal';
 
@@ -38,6 +40,7 @@ export default function App() {
   const [step, setStep] = useState(0);
   const [showResults, setShowResults] = useState(false);
   const [profile, setProfile] = useState(DEFAULT_PROFILE);
+  const [followUps, setFollowUps] = useState({});
   const [selectedEvaluation, setSelectedEvaluation] = useState(null);
   const [showOtherSchemes, setShowOtherSchemes] = useState(false);
 
@@ -69,12 +72,16 @@ export default function App() {
     }
   }, [checkedDocsByScheme]);
 
-  const { matched, others } = useMemo(
-    () => matchSchemes(schemesData, profile),
-    [profile],
+  const { likelyEligible, moreInfo, ineligible, activeFollowUpIds } = useMemo(
+    () => matchSchemes(schemesData, profile, followUps),
+    [profile, followUps],
   );
 
   const handleToggleLang = () => setLang((prev) => (prev === 'en' ? 'ta' : 'en'));
+
+  const handleFollowUpChange = (qId, value) => {
+    setFollowUps((prev) => ({ ...prev, [qId]: value }));
+  };
 
   const handleToggleDoc = (schemeId, docId) => {
     setCheckedDocsByScheme((prev) => {
@@ -96,6 +103,7 @@ export default function App() {
 
   const handleReset = () => {
     setProfile(DEFAULT_PROFILE);
+    setFollowUps({});
     setStep(0);
     setShowResults(false);
     setSelectedEvaluation(null);
@@ -143,7 +151,9 @@ export default function App() {
                   <p className="mt-1 flex items-center gap-1.5 text-sm font-semibold text-amber-200">
                     <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
                     <span>
-                      {t.results.matchedCount.replace('{count}', String(matched.length))}
+                      {t.results.matchedCount
+                        .replace('{likely}', String(likelyEligible.length))
+                        .replace('{pending}', String(moreInfo.length))}
                     </span>
                   </p>
                 </div>
@@ -188,10 +198,25 @@ export default function App() {
               </div>
             </section>
 
-            {/* Matched Schemes */}
-            {matched.length > 0 ? (
-              <section className="space-y-3.5" aria-label={t.results.title}>
-                {matched.map((evaluation) => (
+            {/* Conditional Follow-up Questions */}
+            <FollowUpPanel
+              activeFollowUpIds={activeFollowUpIds}
+              followUps={followUps}
+              onChange={handleFollowUpChange}
+              lang={lang}
+              t={t}
+            />
+
+            {/* Section 1: Likely Eligible */}
+            {likelyEligible.length > 0 && (
+              <section className="space-y-3.5" aria-label={t.results.likelySectionTitle}>
+                <h2 className="flex items-center gap-2 text-base font-extrabold text-emerald-800">
+                  <CheckCircle2 className="h-5 w-5" aria-hidden="true" />
+                  <span>
+                    {t.results.likelySectionTitle} ({likelyEligible.length})
+                  </span>
+                </h2>
+                {likelyEligible.map((evaluation) => (
                   <SchemeCard
                     key={evaluation.scheme.id}
                     evaluation={evaluation}
@@ -202,7 +227,32 @@ export default function App() {
                   />
                 ))}
               </section>
-            ) : (
+            )}
+
+            {/* Section 2: More Information Required */}
+            {moreInfo.length > 0 && (
+              <section className="space-y-3.5" aria-label={t.results.moreInfoSectionTitle}>
+                <h2 className="flex items-center gap-2 text-base font-extrabold text-amber-800">
+                  <HelpCircle className="h-5 w-5" aria-hidden="true" />
+                  <span>
+                    {t.results.moreInfoSectionTitle} ({moreInfo.length})
+                  </span>
+                </h2>
+                {moreInfo.map((evaluation) => (
+                  <SchemeCard
+                    key={evaluation.scheme.id}
+                    evaluation={evaluation}
+                    lang={lang}
+                    t={t}
+                    checkedCount={getCheckedCount(evaluation.scheme.id)}
+                    onOpen={setSelectedEvaluation}
+                  />
+                ))}
+              </section>
+            )}
+
+            {/* Empty state only when both likely and more-info are empty */}
+            {likelyEligible.length === 0 && moreInfo.length === 0 && (
               <section className="rounded-2xl border border-gray-200 bg-white p-6 text-center shadow-xs">
                 <SearchX className="mx-auto h-10 w-10 text-gray-400" aria-hidden="true" />
                 <h2 className="mt-3 text-lg font-bold text-gray-900">
@@ -212,8 +262,8 @@ export default function App() {
               </section>
             )}
 
-            {/* Other Schemes Accordion */}
-            {others.length > 0 && (
+            {/* Section 3: Appears Ineligible Accordion */}
+            {ineligible.length > 0 && (
               <section className="pt-2">
                 <button
                   type="button"
@@ -222,7 +272,7 @@ export default function App() {
                 >
                   <div>
                     <div className="text-sm font-extrabold text-gray-800">
-                      {t.results.otherSchemesTitle} ({others.length})
+                      {t.results.otherSchemesTitle} ({ineligible.length})
                     </div>
                     <div className="text-xs text-gray-500">
                       {t.results.otherSchemesSubtitle}
@@ -237,7 +287,7 @@ export default function App() {
 
                 {showOtherSchemes && (
                   <div className="mt-3 space-y-3">
-                    {others.map((evaluation) => (
+                    {ineligible.map((evaluation) => (
                       <SchemeCard
                         key={evaluation.scheme.id}
                         evaluation={evaluation}
