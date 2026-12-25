@@ -18,6 +18,7 @@ export const translations = {
     preliminaryBadge: 'Preliminary Assessment',
     stateLabel: 'TN State',
     centralLabel: 'Central',
+    adminServiceBadge: 'Admin Service (Not Cash)',
     states: {
       likely_eligible: 'Likely Eligible',
       more_info_required: 'More Info Required',
@@ -163,6 +164,7 @@ export const translations = {
     preliminaryBadge: 'முதற்கட்ட மதிப்பீடு',
     stateLabel: 'தமிழ்நாடு அரசு',
     centralLabel: 'மத்திய அரசு',
+    adminServiceBadge: 'நிர்வாகச் சேவை (பணம் அல்ல)',
     states: {
       likely_eligible: 'தகுதி வாய்ப்புள்ளது',
       more_info_required: 'கூடுதல் தகவல் தேவை',

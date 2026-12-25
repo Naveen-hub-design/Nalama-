@@ -43,6 +43,12 @@ export default function SchemeCard({ evaluation, lang, t, onOpen, checkedCount }
           {scheme.level === 'state' ? t.stateLabel : t.centralLabel}
         </span>
 
+        {scheme.benefit_type === 'administrative_service' && (
+          <span className="inline-flex items-center rounded-full bg-indigo-50 px-2.5 py-0.5 text-[11px] font-bold text-indigo-800 border border-indigo-200">
+            {t.adminServiceBadge}
+          </span>
+        )}
+
         {isConflict ? (
           <span className="inline-flex items-center gap-1 rounded-full bg-red-100 px-2.5 py-0.5 text-[11px] font-bold text-red-800">
             <AlertTriangle className="h-3 w-3" aria-hidden="true" />

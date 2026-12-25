@@ -275,6 +275,102 @@ export const FOLLOW_UP_QUESTIONS = {
       return { status: 'fail', en: 'Tarun Plus requires a previously repaid Tarun loan (apply up to ₹10L instead)', ta: 'தருண் பிளஸுக்கு முந்தைய தருண் கடன் முடித்திருக்க வேண்டும்' };
     },
   },
+  senior_destitute_bpl: {
+    id: 'senior_destitute_bpl',
+    label: {
+      en: 'For Old Age Pension: Are you destitute (no independent income) and in a BPL household?',
+      ta: 'முதியோர் ஓய்வூதியம்: சுய வருமானம் இல்லாத ஆதரவற்றவர் மற்றும் BPL குடும்பத்தைச் சேர்ந்தவரா?',
+    },
+    options: [
+      { value: 'yes', en: 'Yes (destitute & BPL)', ta: 'ஆம் (ஆதரவற்றவர் & BPL)' },
+      { value: 'no', en: 'No', ta: 'இல்லை' },
+    ],
+    evaluate: (answer) => {
+      if (!answer) return { status: 'missing', en: 'Confirm destitute / BPL status for Old Age Pension', ta: 'ஆதரவற்ற / BPL நிலையை உறுதிப்படுத்தவும்' };
+      if (answer === 'yes') return { status: 'pass', en: 'Meets destitute / BPL requirement (pending revenue verification)', ta: 'ஆதரவற்ற / BPL தகுதிக்குப் பொருந்துகிறது' };
+      return { status: 'fail', en: 'OAP requires destitute / BPL status', ta: 'முதியோர் ஓய்வூதியத்திற்கு ஆதரவற்ற / BPL நிலை அவசியம்' };
+    },
+  },
+  disability_udid: {
+    id: 'disability_udid',
+    label: {
+      en: 'Do you hold a valid UDID / Disability Card (40%+ for specific conditions or 75%+ severe)?',
+      ta: 'செல்லுபடியாகும் UDID / மாற்றுத்திறனாளி அட்டை (40%+ சிறப்புப் பிரிவு அல்லது 75%+ கடுமையான பாதிப்பு) உள்ளதா?',
+    },
+    options: [
+      { value: 'yes', en: 'Yes (valid UDID)', ta: 'ஆம் (UDID உள்ளது)' },
+      { value: 'no', en: 'No', ta: 'இல்லை' },
+    ],
+    evaluate: (answer) => {
+      if (!answer) return { status: 'missing', en: 'Confirm valid UDID / disability percentage', ta: 'UDID அட்டை & மாற்றுத்திறன் சதவீதத்தை உறுதிப்படுத்தவும்' };
+      if (answer === 'yes') return { status: 'pass', en: 'Holds valid UDID card (tier confirmed by DDAWO)', ta: 'செல்லுபடியாகும் UDID அட்டை உள்ளது' };
+      return { status: 'fail', en: 'Requires valid UDID / Disability ID card', ta: 'UDID / மாற்றுத்திறனாளி அடையாள அட்டை அவசியம்' };
+    },
+  },
+  sc_st_community: {
+    id: 'sc_st_community',
+    label: {
+      en: 'Do you belong to SC, SCA, ST, or SCC (Adi Dravidar Converted Christian) community?',
+      ta: 'நீங்கள் SC, SCA, ST அல்லது SCC சமூகப் பிரிவைச் சேர்ந்தவரா?',
+    },
+    options: [
+      { value: 'yes', en: 'Yes (SC/SCA/ST/SCC)', ta: 'ஆம் (SC/SCA/ST/SCC)' },
+      { value: 'no', en: 'No', ta: 'இல்லை' },
+    ],
+    evaluate: (answer) => {
+      if (!answer) return { status: 'missing', en: 'Confirm SC / SCA / ST / SCC community', ta: 'SC / SCA / ST / SCC பிரிவை உறுதிப்படுத்தவும்' };
+      if (answer === 'yes') return { status: 'pass', en: 'Matches SC / SCA / ST / SCC scholarship category', ta: 'SC / SCA / ST / SCC பிரிவுடன் பொருந்துகிறது' };
+      return { status: 'fail', en: 'Dedicated to SC / SCA / ST / SCC students', ta: 'SC / SCA / ST / SCC மாணவர்களுக்கு மட்டுமே' };
+    },
+  },
+  bc_mbc_dnc_community: {
+    id: 'bc_mbc_dnc_community',
+    label: {
+      en: 'Do you belong to BC, MBC, or DNC community (TN native)?',
+      ta: 'நீங்கள் தமிழ்நாட்டைச் சேர்ந்த BC, MBC அல்லது DNC பிரிவைச் சேர்ந்தவரா?',
+    },
+    options: [
+      { value: 'yes', en: 'Yes (BC/MBC/DNC)', ta: 'ஆம் (BC/MBC/DNC)' },
+      { value: 'no', en: 'No', ta: 'இல்லை' },
+    ],
+    evaluate: (answer) => {
+      if (!answer) return { status: 'missing', en: 'Confirm BC / MBC / DNC community', ta: 'BC / MBC / DNC பிரிவை உறுதிப்படுத்தவும்' };
+      if (answer === 'yes') return { status: 'pass', en: 'Matches BC / MBC / DNC scholarship category', ta: 'BC / MBC / DNC பிரிவுடன் பொருந்துகிறது' };
+      return { status: 'fail', en: 'Dedicated to BC / MBC / DNC students', ta: 'BC / MBC / DNC மாணவர்களுக்கு மட்டுமே' };
+    },
+  },
+  pmay_urban_no_house: {
+    id: 'pmay_urban_no_house',
+    label: {
+      en: 'For PMAY-U 2.0: Urban resident, income ≤₹9L, NO pucca house in India, and no housing benefit in 20 yrs?',
+      ta: 'PMAY-U 2.0: நகர்ப்புற வசிப்பு, வருமானம் ≤₹9L, சொந்த கான்கிரீட் வீடு இல்லை, 20 ஆண்டில் அரசு உதவி இல்லை?',
+    },
+    options: [
+      { value: 'yes', en: 'Yes, all apply', ta: 'ஆம், அனைத்தும் பொருந்தும்' },
+      { value: 'no', en: 'No / own pucca house', ta: 'இல்லை / வீடு உள்ளது' },
+    ],
+    evaluate: (answer) => {
+      if (!answer) return { status: 'missing', en: 'Confirm urban residency, income ≤₹9L & no pucca house', ta: 'நகர்ப்புற வசிப்பு & சொந்த வீடு இல்லை என்பதை உறுதிப்படுத்தவும்' };
+      if (answer === 'yes') return { status: 'pass', en: 'Meets PMAY-U 2.0 urban first-home criteria', ta: 'PMAY-U 2.0 நகர்ப்புறத் தகுதிக்குப் பொருந்துகிறது' };
+      return { status: 'fail', en: 'Requires urban residence & no existing pucca house in India', ta: 'நகர்ப்புற வசிப்பு & கான்கிரீட் வீடு இல்லாத நிலை அவசியம்' };
+    },
+  },
+  land_patta_need: {
+    id: 'land_patta_need',
+    label: {
+      en: 'Do you need Tamil Nadu land records (Patta/Chitta/Adangal) or a Patta name transfer?',
+      ta: 'தமிழ்நாடு நில ஆவணங்கள் (பட்டா/சிட்டா/அடங்கல்) அல்லது பட்டா மாற்றச் சேவை தேவையா?',
+    },
+    options: [
+      { value: 'yes', en: 'Yes (land service)', ta: 'ஆம் (நிலச் சேவை)' },
+      { value: 'no', en: 'No', ta: 'இல்லை' },
+    ],
+    evaluate: (answer) => {
+      if (!answer) return { status: 'missing', en: 'Confirm if you need Patta / Chitta administrative service', ta: 'பட்டா / சிட்டா நிர்வாகச் சேவை தேவையா என்பதைத் தெரிவிக்கவும்' };
+      if (answer === 'yes') return { status: 'pass', en: 'Administrative land-record service (not a cash grant)', ta: 'நிர்வாக நில ஆவணச் சேவை (ரொக்கத் திட்டம் அல்ல)' };
+      return { status: 'fail', en: 'Land-record administrative service not needed', ta: 'நில ஆவணச் சேவை தேவையில்லை' };
+    },
+  },
 };
 
 /**
