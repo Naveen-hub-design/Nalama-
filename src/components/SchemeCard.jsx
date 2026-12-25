@@ -6,7 +6,9 @@ import {
   AlertTriangle,
   HelpCircle,
   ExternalLink,
+  Share2,
 } from 'lucide-react';
+import { buildSchemeShareText, buildWhatsAppUrl } from '../utils/shareUtils';
 
 export default function SchemeCard({ evaluation, lang, t, onOpen, checkedCount }) {
   const { scheme, eligibilityState, reasons, gaps, missingReasons } = evaluation;
@@ -183,6 +185,17 @@ export default function SchemeCard({ evaluation, lang, t, onOpen, checkedCount }
           <span>{t.results.viewChecklist}</span>
           <ChevronRight className="h-4 w-4" aria-hidden="true" />
         </button>
+
+        <a
+          href={buildWhatsAppUrl(buildSchemeShareText(scheme, lang))}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${t.pwa.share.whatsappBtn}: ${scheme.name[lang]}`}
+          title={t.pwa.share.whatsappBtn}
+          className="flex min-h-[46px] min-w-[44px] shrink-0 items-center justify-center rounded-xl border border-emerald-700/25 bg-emerald-50 px-3 text-emerald-700 transition hover:bg-emerald-100"
+        >
+          <Share2 className="h-4 w-4" aria-hidden="true" />
+        </a>
 
         <a
           href={scheme.source_url}
