@@ -238,28 +238,55 @@ export function buildSchemePdfHtml(scheme, lang = 'en') {
 }
 
 /**
- * Opens the A4 print/Save-as-PDF document locally in the browser (zero server upload).
- * Safely revokes temporary Blob URLs after launch. Falls back to downloading the HTML file.
+ * Exports a properly formatted A4 PDF via:
+ *  - Native Android PrintManager bridge (window.NalamAndroidPdf) inside Capacitor APK,
+ *    guaranteeing crisp Tamil Unicode HarfBuzz shaping & native Save-as-PDF / Share dialog.
+ *  - Browser A4 Print window on desktop/mobile web (falls back to .html download if blocked).
+ * Never silently fails; always returns { ok, method, error? }.
  */
 export function openSchemePdfPrint(scheme, lang = 'en') {
-  const html = buildSchemePdfHtml(scheme, lang);
-  const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
-  const blobUrl = URL.createObjectURL(blob);
+  try {
+    const html = buildSchemePdfHtml(scheme, lang);
+    const safeSlug = sanitizeText(scheme.id || 'scheme').replace(/[^a-z0-9-_]/gi, '-');
+    const jobName = `Nalam-AI-${safeSlug}-${lang}`;
 
-  const popup = window.open(blobUrl, '_blank', 'noopener,noreferrer');
-  if (popup) {
-    setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
-    return { ok: true, method: 'print_window' };
+    // 1. Native Android WebView PrintManager bridge
+    if (
+      typeof window !== 'undefined' &&
+      window.NalamAndroidPdf &&
+      typeof window.NalamAndroidPdf.printHtml === 'function'
+    ) {
+      const started = window.NalamAndroidPdf.printHtml(jobName, html);
+      if (started) {
+        return { ok: true, method: 'android_print_manager' };
+      }
+      return { ok: false, method: 'android_print_error', error: 'Native print dialog failed to start.' };
+    }
+
+    // 2. Desktop / Mobile Web browser A4 Print preview
+    const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+    const blobUrl = URL.createObjectURL(blob);
+
+    const popup = window.open(blobUrl, '_blank', 'noopener,noreferrer');
+    if (popup) {
+      setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
+      return { ok: true, method: 'print_window' };
+    }
+
+    // 3. Fallback when popup blocked: download self-contained A4 HTML document
+    const link = document.createElement('a');
+    link.href = blobUrl;
+    link.download = `${jobName}.html`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    setTimeout(() => URL.revokeObjectURL(blobUrl), 5000);
+    return { ok: true, method: 'download_fallback' };
+  } catch (err) {
+    return {
+      ok: false,
+      method: 'error',
+      error: err?.message || 'Unable to generate PDF.',
+    };
   }
-
-  // Fallback: direct download of self-contained A4 printable document
-  const safeSlug = sanitizeText(scheme.id || 'scheme').replace(/[^a-z0-9-_]/gi, '-');
-  const link = document.createElement('a');
-  link.href = blobUrl;
-  link.download = `nalam-ai-${safeSlug}-${lang}.html`;
-  document.body.appendChild(link);
-  link.click();
-  document.body.removeChild(link);
-  setTimeout(() => URL.revokeObjectURL(blobUrl), 5000);
-  return { ok: true, method: 'download_fallback' };
 }

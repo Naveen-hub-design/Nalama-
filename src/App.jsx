@@ -1,4 +1,6 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { Capacitor } from '@capacitor/core';
+import { App as CapApp } from '@capacitor/app';
 import {
   RotateCcw,
   SlidersHorizontal,
@@ -44,6 +46,15 @@ export default function App() {
   const [followUps, setFollowUps] = useState({});
   const [selectedEvaluation, setSelectedEvaluation] = useState(null);
   const [showOtherSchemes, setShowOtherSchemes] = useState(false);
+  const [exitToastVisible, setExitToastVisible] = useState(false);
+
+  const navRef = useRef({ selectedEvaluation: null, showResults: false, step: 0 });
+  const lastBackTimeRef = useRef(0);
+  const exitTimerRef = useRef(null);
+
+  useEffect(() => {
+    navRef.current = { selectedEvaluation, showResults, step };
+  }, [selectedEvaluation, showResults, step]);
 
   const [checkedDocsByScheme, setCheckedDocsByScheme] = useState(() => {
     try {
@@ -73,29 +84,73 @@ export default function App() {
     }
   }, [checkedDocsByScheme]);
 
-  // Android / browser hardware back-button support:
-  // Closes open modal first, then returns from Results -> Wizard -> previous step.
+  // Native Android Back Button (via @capacitor/app) vs Web Browser history.
+  // Strictly separated to prevent duplicate listeners or history/native conflicts.
   useEffect(() => {
+    if (Capacitor.isNativePlatform()) {
+      let listenerHandle = null;
+      let cancelled = false;
+
+      CapApp.addListener('backButton', () => {
+        const cur = navRef.current;
+        if (cur.selectedEvaluation) {
+          setSelectedEvaluation(null);
+          return;
+        }
+        if (cur.showResults) {
+          setShowResults(false);
+          return;
+        }
+        if (cur.step > 0) {
+          setStep((prev) => Math.max(0, prev - 1));
+          return;
+        }
+        // Deliberate double-back-to-exit on initial screen
+        const now = Date.now();
+        if (now - lastBackTimeRef.current < 2200) {
+          CapApp.exitApp();
+        } else {
+          lastBackTimeRef.current = now;
+          setExitToastVisible(true);
+          if (exitTimerRef.current) clearTimeout(exitTimerRef.current);
+          exitTimerRef.current = setTimeout(() => setExitToastVisible(false), 2200);
+        }
+      }).then((handle) => {
+        if (cancelled) {
+          handle.remove();
+        } else {
+          listenerHandle = handle;
+        }
+      });
+
+      return () => {
+        cancelled = true;
+        if (listenerHandle) listenerHandle.remove();
+        if (exitTimerRef.current) clearTimeout(exitTimerRef.current);
+      };
+    }
+
+    // Web browser only: normal popstate navigation
     const handlePopState = () => {
-      if (selectedEvaluation) {
+      const cur = navRef.current;
+      if (cur.selectedEvaluation) {
         setSelectedEvaluation(null);
-      } else if (showResults) {
+      } else if (cur.showResults) {
         setShowResults(false);
-      } else if (step > 0) {
+      } else if (cur.step > 0) {
         setStep((prev) => Math.max(0, prev - 1));
       }
     };
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
-  }, [selectedEvaluation, showResults, step]);
+  }, []);
 
   useEffect(() => {
+    if (Capacitor.isNativePlatform()) return;
     if (selectedEvaluation || showResults || step > 0) {
-      if (window.history.state?.nalamDepth !== `${step}-${showResults}-${Boolean(selectedEvaluation)}`) {
-        window.history.pushState(
-          { nalamDepth: `${step}-${showResults}-${Boolean(selectedEvaluation)}` },
-          '',
-        );
+      const stateKey = `${step}-${showResults}-${Boolean(selectedEvaluation)}`;
+      if (window.history.state?.nalamDepth !== stateKey) {
+        window.history.pushState({ nalamDepth: stateKey }, '');
       }
     }
   }, [selectedEvaluation, showResults, step]);
@@ -355,6 +410,17 @@ export default function App() {
           onToggleDoc={handleToggleDoc}
           onClose={() => setSelectedEvaluation(null)}
         />
+      )}
+
+      {/* Deliberate exit toast on Android initial screen */}
+      {exitToastVisible && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="fixed bottom-6 left-1/2 z-50 -translate-x-1/2 rounded-full bg-gray-900/90 px-4 py-2.5 text-xs font-semibold text-white shadow-lg"
+        >
+          {t.share.pressBackAgain}
+        </div>
       )}
     </div>
   );

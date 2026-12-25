@@ -78,11 +78,17 @@ export default function SchemeDetailModal({
 
   const handlePrintPdf = () => {
     const res = openSchemePdfPrint(scheme, lang);
-    setShareFeedback(
-      res.method === 'print_window'
-        ? shareLabels.pdfOpened || 'A4 PDF print view opened.'
-        : shareLabels.pdfFallback || 'Downloaded printable A4 file.',
-    );
+    if (!res.ok) {
+      setShareFeedback(shareLabels.pdfError || 'Could not open PDF export.');
+      return;
+    }
+    if (res.method === 'android_print_manager') {
+      setShareFeedback(shareLabels.pdfAndroidOpened || 'Opening Android Save-as-PDF / Print dialog…');
+    } else if (res.method === 'print_window') {
+      setShareFeedback(shareLabels.pdfOpened || 'A4 PDF print view opened.');
+    } else {
+      setShareFeedback(shareLabels.pdfFallback || 'Downloaded printable A4 file.');
+    }
   };
 
   const handleNativeShare = async () => {
