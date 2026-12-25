@@ -1,0 +1,235 @@
+import { useEffect } from 'react';
+import {
+  X,
+  CheckCircle2,
+  ExternalLink,
+  Info,
+  ShieldCheck,
+  CheckSquare,
+  Square,
+} from 'lucide-react';
+
+export default function SchemeDetailModal({
+  evaluation,
+  lang,
+  t,
+  checkedDocs,
+  onToggleDoc,
+  onClose,
+}) {
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    document.body.style.overflow = 'hidden';
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      document.body.style.overflow = '';
+    };
+  }, [onClose]);
+
+  if (!evaluation) return null;
+
+  const { scheme, eligible, reasons } = evaluation;
+  const docs = scheme.required_documents;
+  const doneCount = docs.filter((d) => checkedDocs[d.id]).length;
+  const hasCanDoc = docs.some((d) => d.needs_can) || scheme.eligibility_rules.requires_tn_certificate;
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 backdrop-blur-[2px] sm:items-center sm:p-4 animate-fade-in"
+      onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="scheme-modal-title"
+    >
+      <div
+        className="animate-slide-up flex max-h-[90vh] w-full max-w-lg flex-col overflow-hidden rounded-t-3xl bg-[#FAF9F6] shadow-2xl sm:rounded-3xl"
+        onClick={(e) => e.stopPropagation()}
+      >
+        {/* Sheet Header */}
+        <div className="flex items-start justify-between gap-3 border-b border-gray-200 bg-white px-5 py-4">
+          <div className="min-w-0">
+            <div className="mb-1 flex flex-wrap items-center gap-1.5">
+              <span
+                className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
+                  scheme.level === 'state'
+                    ? 'bg-teal-100 text-[#0F5C5C]'
+                    : 'bg-amber-100 text-amber-800'
+                }`}
+              >
+                {scheme.level === 'state' ? t.stateLabel : t.centralLabel}
+              </span>
+              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-bold text-emerald-700">
+                <ShieldCheck className="h-3 w-3" aria-hidden="true" />
+                {t.modal.lastVerified.replace('{year}', scheme.last_verified)}
+              </span>
+            </div>
+            <h2
+              id="scheme-modal-title"
+              className="text-xl font-extrabold leading-snug text-gray-900"
+            >
+              {scheme.name[lang]}
+            </h2>
+          </div>
+
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label={t.modal.close}
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gray-100 text-gray-700 transition hover:bg-gray-200"
+          >
+            <X className="h-5 w-5" aria-hidden="true" />
+          </button>
+        </div>
+
+        {/* Scrollable Content */}
+        <div className="flex-1 space-y-5 overflow-y-auto px-5 py-5">
+          {/* Benefit */}
+          <section className="rounded-2xl border border-amber-200 bg-amber-50 p-4">
+            <div className="text-xs font-bold uppercase tracking-wide text-amber-800">
+              {t.modal.benefitTitle}
+            </div>
+            <p className="mt-1 text-base font-extrabold leading-snug text-amber-950">
+              {scheme.benefit[lang]}
+            </p>
+            <p className="mt-1.5 text-sm leading-relaxed text-amber-900/90">
+              {scheme.summary[lang]}
+            </p>
+          </section>
+
+          {/* Why you qualify */}
+          {eligible && reasons[lang].length > 0 && (
+            <section>
+              <h3 className="mb-2 text-xs font-bold uppercase tracking-wide text-emerald-700">
+                {t.modal.whyYouQualifyTitle}
+              </h3>
+              <ul className="space-y-1.5 rounded-2xl border border-emerald-200 bg-emerald-50/70 p-3.5">
+                {reasons[lang].map((reason, idx) => (
+                  <li
+                    key={idx}
+                    className="flex items-start gap-2 text-sm font-medium text-emerald-950"
+                  >
+                    <CheckCircle2
+                      className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600"
+                      aria-hidden="true"
+                    />
+                    <span>{reason}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          {/* Eligibility Notes */}
+          <section>
+            <h3 className="mb-1.5 text-xs font-bold uppercase tracking-wide text-gray-500">
+              {t.modal.eligibilityTitle}
+            </h3>
+            <p className="text-sm leading-relaxed text-gray-700">
+              {scheme.eligibility_notes[lang]}
+            </p>
+          </section>
+
+          {/* Interactive Required Documents Checklist */}
+          <section>
+            <div className="mb-2.5 flex items-center justify-between">
+              <h3 className="text-sm font-extrabold text-gray-900">
+                {t.modal.checklistTitle}
+              </h3>
+              <span className="rounded-full bg-teal-100 px-2.5 py-0.5 text-xs font-bold text-[#0F5C5C]">
+                {t.modal.checklistProgress
+                  .replace('{done}', String(doneCount))
+                  .replace('{total}', String(docs.length))}
+              </span>
+            </div>
+
+            <div className="space-y-2">
+              {docs.map((doc) => {
+                const isChecked = Boolean(checkedDocs[doc.id]);
+                return (
+                  <button
+                    key={doc.id}
+                    type="button"
+                    onClick={() => onToggleDoc(scheme.id, doc.id)}
+                    aria-pressed={isChecked}
+                    className={`flex min-h-[52px] w-full items-start gap-3 rounded-xl border-2 px-3.5 py-3 text-left transition active:scale-[0.99] ${
+                      isChecked
+                        ? 'border-emerald-600 bg-emerald-50 text-emerald-950'
+                        : 'border-gray-200 bg-white text-gray-800 hover:border-teal-500'
+                    }`}
+                  >
+                    {isChecked ? (
+                      <CheckSquare
+                        className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600"
+                        aria-hidden="true"
+                      />
+                    ) : (
+                      <Square
+                        className="mt-0.5 h-5 w-5 shrink-0 text-gray-400"
+                        aria-hidden="true"
+                      />
+                    )}
+                    <div className="min-w-0 flex-1">
+                      <div
+                        className={`text-sm font-semibold leading-snug ${
+                          isChecked ? 'line-through decoration-emerald-600/60' : ''
+                        }`}
+                      >
+                        {doc[lang]}
+                      </div>
+                      {doc.needs_can && (
+                        <span className="mt-1 inline-flex items-center rounded-md bg-teal-100 px-2 py-0.5 text-[10px] font-bold text-[#0F5C5C]">
+                          {t.modal.needsCanBadge}
+                        </span>
+                      )}
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </section>
+
+          {/* CAN Number / e-Sevai Tip */}
+          {hasCanDoc && (
+            <section className="rounded-2xl border border-teal-200 bg-teal-50 p-4">
+              <div className="flex items-start gap-2.5">
+                <Info
+                  className="mt-0.5 h-5 w-5 shrink-0 text-[#0F5C5C]"
+                  aria-hidden="true"
+                />
+                <div className="text-sm leading-relaxed text-teal-950">
+                  <div className="font-extrabold">{t.modal.canTitle}</div>
+                  <p className="mt-1 text-teal-900">{t.modal.canBody}</p>
+                  <a
+                    href="https://www.tnesevai.tn.gov.in/Citizen"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-2 inline-flex items-center gap-1 font-bold text-[#0F5C5C] underline underline-offset-2 hover:text-[#0A4242]"
+                  >
+                    <span>{t.modal.canPortalBtn}</span>
+                    <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                </div>
+              </div>
+            </section>
+          )}
+        </div>
+
+        {/* Sticky Bottom CTA */}
+        <div className="border-t border-gray-200 bg-white px-5 pt-3.5 pb-[max(0.875rem,env(safe-area-inset-bottom,0px))]">
+          <a
+            href={scheme.source_url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-[#0F5C5C] px-4 text-base font-bold text-white shadow-sm transition hover:bg-[#0A4242] active:scale-[0.99]"
+          >
+            <span>{scheme.portal_label[lang]}</span>
+            <ExternalLink className="h-4.5 w-4.5" aria-hidden="true" />
+          </a>
+        </div>
+      </div>
+    </div>
+  );
+}

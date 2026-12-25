@@ -1,0 +1,14 @@
+{
+  "appId": "in.nalam.ai",
+  "appName": "Nalam AI",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  },
+  "plugins": {
+    "StatusBar": {
+      "style": "LIGHT",
+      "backgroundColor": "#0F5C5C"
+    }
+  }
+}

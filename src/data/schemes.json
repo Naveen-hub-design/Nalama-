@@ -1,0 +1,654 @@
+[
+  {
+    "id": "kalaignar-magalir-urimai-thogai",
+    "level": "state",
+    "category": "women_welfare",
+    "name": {
+      "en": "Kalaignar Magalir Urimai Thogai",
+      "ta": "கலைஞர் மகளிர் உரிமைத் தொகை"
+    },
+    "benefit": {
+      "en": "₹1,000 per month direct bank transfer (₹12,000/year)",
+      "ta": "மாதம் ₹1,000 நேரடி வங்கி வரவு (ஆண்டுக்கு ₹12,000)"
+    },
+    "summary": {
+      "en": "Monthly financial dignity grant for eligible women heads of households across Tamil Nadu.",
+      "ta": "தமிழ்நாட்டில் தகுதியுள்ள குடும்பத் தலைவிகளுக்கு மாதாந்திர நிதி உரிமைத் தொகை."
+    },
+    "eligibility_rules": {
+      "min_age": 21,
+      "max_age": 100,
+      "genders": ["female"],
+      "occupations": ["homemaker", "rural_worker", "farmer", "self_employed", "unemployed", "salaried"],
+      "max_income_bracket": "1l_to_2_5l",
+      "requires_tn_certificate": true
+    },
+    "eligibility_notes": {
+      "en": "Annual family income must be below ₹2.5 lakh. Households with government employees, income tax payers, or four-wheelers are generally excluded.",
+      "ta": "குடும்ப ஆண்டு வருமானம் ₹2.5 லட்சத்திற்கு குறைவாக இருக்க வேண்டும். அரசு ஊழியர்கள், வருமான வரி செலுத்துவோர் மற்றும் நான்கு சக்கர வாகனம் உள்ள குடும்பங்களுக்கு விலக்கு."
+    },
+    "required_documents": [
+      {
+        "id": "aadhaar",
+        "needs_can": false,
+        "en": "Aadhaar Card (linked to mobile number)",
+        "ta": "ஆதார் அட்டை (மொபைல் எண்ணுடன் இணைக்கப்பட்டது)"
+      },
+      {
+        "id": "ration_card",
+        "needs_can": false,
+        "en": "Smart Ration Card (Family Card)",
+        "ta": "ஸ்மார்ட் குடும்ப அட்டை (ரேஷன் கார்டு)"
+      },
+      {
+        "id": "bank_passbook",
+        "needs_can": false,
+        "en": "Bank Account Passbook (Aadhaar-seeded / DBT active)",
+        "ta": "வங்கி கணக்கு புத்தகம் (ஆதார் இணைக்கப்பட்ட கணக்கு)"
+      },
+      {
+        "id": "income_cert",
+        "needs_can": true,
+        "en": "Income Certificate (via TN e-Sevai / CAN)",
+        "ta": "வருமானச் சான்றிதழ் (TN இ-சேவை / CAN மூலம்)"
+      },
+      {
+        "id": "eb_bill",
+        "needs_can": false,
+        "en": "Electricity Bill / Consumer Number (if applicable)",
+        "ta": "மின்சாரக் கட்டண ரசீது / இணைப்பு எண்"
+      }
+    ],
+    "source_url": "https://www.tnsocialwelfare.tn.gov.in",
+    "portal_label": {
+      "en": "TN Social Welfare Portal",
+      "ta": "தமிழ்நாடு சமூக நலத் துறை தளம்"
+    },
+    "last_verified": "2026"
+  },
+  {
+    "id": "pudhumai-penn",
+    "level": "state",
+    "category": "education",
+    "name": {
+      "en": "Pudhumai Penn (Moovalur Ramamirtham Scheme)",
+      "ta": "புதுமைப் பெண் திட்டம்"
+    },
+    "benefit": {
+      "en": "₹1,000 per month until completion of UG / Diploma / ITI",
+      "ta": "இளங்கலை / டிப்ளமோ / ITI முடியும் வரை மாதம் ₹1,000"
+    },
+    "summary": {
+      "en": "Higher education assurance grant for girl students who studied Classes 6–12 in government or govt-aided schools in Tamil Nadu.",
+      "ta": "தமிழ்நாட்டில் அரசு மற்றும் அரசு உதவி பெறும் பள்ளிகளில் 6–12 ஆம் வகுப்பு படித்த மாணவிகளுக்கு உயர்கல்வி உதவித்தொகை."
+    },
+    "eligibility_rules": {
+      "min_age": 17,
+      "max_age": 26,
+      "genders": ["female"],
+      "occupations": ["student_college"],
+      "max_income_bracket": "above_5l",
+      "requires_tn_certificate": true
+    },
+    "eligibility_notes": {
+      "en": "No family income cap. Student must have studied Classes 6 to 12 in TN government or government-aided schools and be enrolled in higher education.",
+      "ta": "வருமான உச்சவரம்பு இல்லை. தமிழ்நாடு அரசு அல்லது அரசு உதவி பெறும் பள்ளிகளில் 6 முதல் 12 ஆம் வகுப்பு வரை படித்து உயர்கல்வியில் சேர்ந்திருக்க வேண்டும்."
+    },
+    "required_documents": [
+      {
+        "id": "aadhaar",
+        "needs_can": false,
+        "en": "Student Aadhaar Card",
+        "ta": "மாணவியின் ஆதார் அட்டை"
+      },
+      {
+        "id": "emis_umis",
+        "needs_can": false,
+        "en": "EMIS Number & College UMIS Registration",
+        "ta": "EMIS எண் மற்றும் கல்லூரி UMIS பதிவு"
+      },
+      {
+        "id": "bonafide_cert",
+        "needs_can": false,
+        "en": "College Bonafide Certificate & 6th–12th School Study Proof",
+        "ta": "கல்லூரி போனபைடு சான்றிதழ் & 6–12 பள்ளிப் படிப்பு சான்று"
+      },
+      {
+        "id": "bank_passbook",
+        "needs_can": false,
+        "en": "Student Bank Passbook (Aadhaar-linked)",
+        "ta": "மாணவியின் வங்கி கணக்கு புத்தகம் (ஆதார் இணைக்கப்பட்டது)"
+      },
+      {
+        "id": "community_cert",
+        "needs_can": true,
+        "en": "Community Certificate (via TN e-Sevai / CAN)",
+        "ta": "சாதிச் சான்றிதழ் (TN இ-சேவை / CAN மூலம்)"
+      }
+    ],
+    "source_url": "https://penkalvi.tn.gov.in/index.php",
+    "portal_label": {
+      "en": "Penkalvi Official Portal",
+      "ta": "பெண்கல்வி அதிகாரப்பூர்வ தளம்"
+    },
+    "last_verified": "2026"
+  },
+  {
+    "id": "tamil-pudhalvan",
+    "level": "state",
+    "category": "education",
+    "name": {
+      "en": "Tamil Pudhalvan Scheme",
+      "ta": "தமிழ்ப் புதல்வன் திட்டம்"
+    },
+    "benefit": {
+      "en": "₹1,000 per month direct assistance for higher education",
+      "ta": "உயர்கல்விக்கு மாதம் ₹1,000 நேரடி உதவித்தொகை"
+    },
+    "summary": {
+      "en": "Supports boy students from government and government-aided schools pursuing undergraduate degrees, diplomas, or ITI courses.",
+      "ta": "அரசு மற்றும் அரசு உதவி பெறும் பள்ளிகளில் படித்து உயர்கல்வி பயிலும் மாணவர்களுக்கு மாதாந்திர நிதி உதவி."
+    },
+    "eligibility_rules": {
+      "min_age": 17,
+      "max_age": 26,
+      "genders": ["male"],
+      "occupations": ["student_college"],
+      "max_income_bracket": "above_5l",
+      "requires_tn_certificate": true
+    },
+    "eligibility_notes": {
+      "en": "No family income limit. Must have completed Classes 6–12 in TN government or government-aided schools and enrolled in a recognized college/ITI.",
+      "ta": "வருமான வரம்பு இல்லை. அரசு / அரசு உதவி பெறும் பள்ளிகளில் 6–12 ஆம் வகுப்பு முடித்து அங்கீகரிக்கப்பட்ட கல்லூரி / ITI-இல் சேர்ந்திருக்க வேண்டும்."
+    },
+    "required_documents": [
+      {
+        "id": "aadhaar",
+        "needs_can": false,
+        "en": "Student Aadhaar Card",
+        "ta": "மாணவரின் ஆதார் அட்டை"
+      },
+      {
+        "id": "emis_umis",
+        "needs_can": false,
+        "en": "School EMIS Number & College UMIS ID",
+        "ta": "பள்ளி EMIS எண் மற்றும் கல்லூரி UMIS எண்"
+      },
+      {
+        "id": "transfer_cert",
+        "needs_can": false,
+        "en": "10th & 12th Mark Sheets / Transfer Certificate (TC)",
+        "ta": "10 & 12 ஆம் வகுப்பு மதிப்பெண் சான்றிதழ் / மாற்றுச் சான்றிதழ்"
+      },
+      {
+        "id": "bank_passbook",
+        "needs_can": false,
+        "en": "Bank Account Passbook (Aadhaar-seeded)",
+        "ta": "வங்கி கணக்கு புத்தகம் (ஆதார் இணைக்கப்பட்டது)"
+      },
+      {
+        "id": "community_cert",
+        "needs_can": true,
+        "en": "Community Certificate (via TN e-Sevai / CAN)",
+        "ta": "சாதிச் சான்றிதழ் (TN இ-சேவை / CAN மூலம்)"
+      }
+    ],
+    "source_url": "https://www.tnsocialwelfare.tn.gov.in",
+    "portal_label": {
+      "en": "TN Social Welfare Portal",
+      "ta": "தமிழ்நாடு சமூக நலத் துறை தளம்"
+    },
+    "last_verified": "2026"
+  },
+  {
+    "id": "naan-mudhalvan",
+    "level": "state",
+    "category": "skills",
+    "name": {
+      "en": "Naan Mudhalvan Skill & Career Program",
+      "ta": "நான் முதல்வன் திறன் மேம்பாட்டுத் திட்டம்"
+    },
+    "benefit": {
+      "en": "Free industry certifications, coding/AI labs & competitive exam coaching",
+      "ta": "இலவச தொழில்முறை பயிற்சிகள், AI/குறியீட்டுப் பயிற்சி & போட்டித் தேர்வு வழிகாட்டுதல்"
+    },
+    "summary": {
+      "en": "Tamil Nadu's flagship skill development platform connecting college youth and job seekers with industry courses and placements.",
+      "ta": "கல்லூரி மாணவர்கள் மற்றும் வேலை தேடும் இளைஞர்களுக்கு இலவச திறன் பயிற்சி மற்றும் வேலைவாய்ப்பு வழிகாட்டும் திட்டம்."
+    },
+    "eligibility_rules": {
+      "min_age": 16,
+      "max_age": 35,
+      "genders": ["female", "male", "other"],
+      "occupations": ["student_school", "student_college", "unemployed"],
+      "max_income_bracket": "above_5l",
+      "requires_tn_certificate": false
+    },
+    "eligibility_notes": {
+      "en": "Open to students in Classes 9–12, college/polytechnic/ITI students, and youth seeking upskilling or competitive exam preparation (UPSC/SSC/TNPSC).",
+      "ta": "9–12 ஆம் வகுப்பு, கல்லூரி, பாலிடெக்னிக், ITI மாணவர்கள் மற்றும் போட்டித் தேர்வுக்கு தயாராகும் இளைஞர்கள் அனைவரும் பயன்பெறலாம்."
+    },
+    "required_documents": [
+      {
+        "id": "aadhaar",
+        "needs_can": false,
+        "en": "Aadhaar Card",
+        "ta": "ஆதார் அட்டை"
+      },
+      {
+        "id": "student_id",
+        "needs_can": false,
+        "en": "School/College ID Card (or EMIS / UMIS number)",
+        "ta": "பள்ளி / கல்லூரி அடையாள அட்டை (EMIS / UMIS எண்)"
+      },
+      {
+        "id": "email_phone",
+        "needs_can": false,
+        "en": "Active Mobile Number & Email ID",
+        "ta": "செயலில் உள்ள மொபைல் எண் & மின்னஞ்சல்"
+      },
+      {
+        "id": "photo",
+        "needs_can": false,
+        "en": "Passport-size Photograph",
+        "ta": "பாஸ்போர்ட் அளவு புகைப்படம்"
+      }
+    ],
+    "source_url": "https://www.naanmudhalvan.in",
+    "portal_label": {
+      "en": "Naan Mudhalvan Portal",
+      "ta": "நான் முதல்வன் இணையதளம்"
+    },
+    "last_verified": "2026"
+  },
+  {
+    "id": "vetri-laptop-scheme",
+    "level": "state",
+    "category": "education",
+    "name": {
+      "en": "Vetri Laptop Scheme (2026–27)",
+      "ta": "வெற்றி மடிக்கணினி திட்டம் (2026–27)"
+    },
+    "benefit": {
+      "en": "Free laptop with pre-loaded learning & AI productivity software",
+      "ta": "கல்வி மற்றும் AI மென்பொருட்களுடன் இலவச மடிக்கணினி"
+    },
+    "summary": {
+      "en": "Digital equity scheme providing free laptops to eligible students in Tamil Nadu government and government-aided institutions for 2026–27.",
+      "ta": "2026–27 ஆம் ஆண்டில் தமிழ்நாடு அரசு மற்றும் அரசு உதவி பெறும் கல்வி நிறுவனங்களில் பயிலும் மாணவர்களுக்கு இலவச மடிக்கணினி."
+    },
+    "eligibility_rules": {
+      "min_age": 15,
+      "max_age": 25,
+      "genders": ["female", "male", "other"],
+      "occupations": ["student_school", "student_college"],
+      "max_income_bracket": "2_5l_to_5l",
+      "requires_tn_certificate": true
+    },
+    "eligibility_notes": {
+      "en": "Students enrolled in TN government or government-aided higher secondary schools, arts/science colleges, polytechnics, or ITIs. Verify institute-level rollout schedule.",
+      "ta": "தமிழ்நாடு அரசு / அரசு உதவி பெறும் மேல்நிலைப் பள்ளிகள், கல்லூரிகள், பாலிடெக்னிக் அல்லது ITI மாணவர்களுக்கு முன்னுரிமை."
+    },
+    "required_documents": [
+      {
+        "id": "aadhaar",
+        "needs_can": false,
+        "en": "Student Aadhaar Card",
+        "ta": "மாணவர் ஆதார் அட்டை"
+      },
+      {
+        "id": "bonafide_cert",
+        "needs_can": false,
+        "en": "School / College ID & Bonafide Certificate",
+        "ta": "பள்ளி / கல்லூரி அடையாள அட்டை & போனபைடு சான்றிதழ்"
+      },
+      {
+        "id": "ration_card",
+        "needs_can": false,
+        "en": "Smart Ration Card (Family Card)",
+        "ta": "ஸ்மார்ட் குடும்ப அட்டை"
+      },
+      {
+        "id": "income_cert",
+        "needs_can": true,
+        "en": "Income Certificate (via TN e-Sevai / CAN)",
+        "ta": "வருமானச் சான்றிதழ் (TN இ-சேவை / CAN மூலம்)"
+      },
+      {
+        "id": "community_cert",
+        "needs_can": true,
+        "en": "Community Certificate (via TN e-Sevai / CAN)",
+        "ta": "சாதிச் சான்றிதழ் (TN இ-சேவை / CAN மூலம்)"
+      }
+    ],
+    "source_url": "https://www.tnesevai.tn.gov.in/Citizen",
+    "portal_label": {
+      "en": "TN e-Sevai Citizen Portal",
+      "ta": "TN இ-சேவை குடிமக்கள் தளம்"
+    },
+    "last_verified": "2026"
+  },
+  {
+    "id": "cmchis-tn",
+    "level": "state",
+    "category": "health",
+    "name": {
+      "en": "CM's Comprehensive Health Insurance Scheme (CMCHIS)",
+      "ta": "முதலமைச்சரின் விரிவான மருத்துவக் காப்பீட்டுத் திட்டம்"
+    },
+    "benefit": {
+      "en": "Cashless health cover up to ₹5 lakh per family per year",
+      "ta": "ஒரு குடும்பத்திற்கு ஆண்டுக்கு ₹5 லட்சம் வரை கட்டணமில்லா சிகிச்சை"
+    },
+    "summary": {
+      "en": "Provides cashless hospitalization and specialized surgeries across empanelled government and private hospitals in Tamil Nadu.",
+      "ta": "தமிழ்நாட்டின் அரசு மற்றும் அங்கீகரிக்கப்பட்ட தனியார் மருத்துவமனைகளில் கட்டணமில்லா அறுவை சிகிச்சை மற்றும் உள்நோயாளி சிகிச்சை."
+    },
+    "eligibility_rules": {
+      "min_age": 18,
+      "max_age": 100,
+      "genders": ["female", "male", "other"],
+      "occupations": ["student_school", "student_college", "homemaker", "farmer", "rural_worker", "self_employed", "salaried", "unemployed"],
+      "max_income_bracket": "below_1l",
+      "requires_tn_certificate": true
+    },
+    "eligibility_notes": {
+      "en": "Annual family income must be below ₹1.20 lakh (certified by VAO / Tahsildar via e-Sevai). Special categories (e.g., differently-abled, Sri Lankan Tamil refugees) may qualify without income cap.",
+      "ta": "குடும்ப ஆண்டு வருமானம் ₹1.20 லட்சத்திற்குள் இருக்க வேண்டும் (விஏஓ / வட்டாட்சியர் வருமானச் சான்றிதழ் அவசியம்)."
+    },
+    "required_documents": [
+      {
+        "id": "income_cert",
+        "needs_can": true,
+        "en": "Income Certificate (below ₹1.20 lakh, via TN e-Sevai / CAN)",
+        "ta": "வருமானச் சான்றிதழ் (₹1.20 லட்சத்திற்குள், இ-சேவை / CAN)"
+      },
+      {
+        "id": "ration_card",
+        "needs_can": false,
+        "en": "Original Smart Ration Card",
+        "ta": "அசல் ஸ்மார்ட் குடும்ப அட்டை"
+      },
+      {
+        "id": "aadhaar",
+        "needs_can": false,
+        "en": "Aadhaar Cards of all family members",
+        "ta": "குடும்ப உறுப்பினர்கள் அனைவரின் ஆதார் அட்டைகள்"
+      },
+      {
+        "id": "self_declaration",
+        "needs_can": false,
+        "en": "Signed Family Head Self-Declaration Form",
+        "ta": "குடும்பத் தலைவர் சுய அறிவிப்புப் படிவம்"
+      }
+    ],
+    "source_url": "https://www.cmchistn.com",
+    "portal_label": {
+      "en": "CMCHIS Official Portal",
+      "ta": "CMCHIS அதிகாரப்பூர்வ தளம்"
+    },
+    "last_verified": "2026"
+  },
+  {
+    "id": "vetri-magalir-goat-rearing",
+    "level": "state",
+    "category": "livelihood",
+    "name": {
+      "en": "Vetri Magalir Goat Rearing Scheme",
+      "ta": "வெற்றி மகளிர் ஆடு வளர்ப்புத் திட்டம்"
+    },
+    "benefit": {
+      "en": "Subsidized milch goats / livestock units for rural women livelihood",
+      "ta": "கிராமப்புற பெண்கள் வாழ்வாதாரத்திற்கு மானிய விலையில் ஆடுகள் வழங்குதல்"
+    },
+    "summary": {
+      "en": "Empowers rural women and SHG households with goat rearing units, veterinary support, and steady supplemental income.",
+      "ta": "கிராமப்புற பெண்கள் மற்றும் சுய உதவிக்குழு உறுப்பினர்களுக்கு ஆடு வளர்ப்பு அலகுகள் மற்றும் கால்நடை பராமரிப்பு உதவி."
+    },
+    "eligibility_rules": {
+      "min_age": 18,
+      "max_age": 60,
+      "genders": ["female"],
+      "occupations": ["homemaker", "farmer", "rural_worker", "self_employed", "unemployed"],
+      "max_income_bracket": "1l_to_2_5l",
+      "requires_tn_certificate": true
+    },
+    "eligibility_notes": {
+      "en": "Priority is given to landless rural women, SHG members, widows, and low-income families with space for rearing goats.",
+      "ta": "நிலமற்ற கிராமப்புற பெண்கள், சுய உதவிக்குழு உறுப்பினர்கள், ஆதரவற்ற பெண்கள் மற்றும் குறைந்த வருமானக் குடும்பங்களுக்கு முன்னுரிமை."
+    },
+    "required_documents": [
+      {
+        "id": "aadhaar",
+        "needs_can": false,
+        "en": "Aadhaar Card",
+        "ta": "ஆதார் அட்டை"
+      },
+      {
+        "id": "ration_card",
+        "needs_can": false,
+        "en": "Smart Ration Card (Rural residence proof)",
+        "ta": "ஸ்மார்ட் குடும்ப அட்டை (கிராமப்புற முகவரி சான்று)"
+      },
+      {
+        "id": "income_cert",
+        "needs_can": true,
+        "en": "Income Certificate (via TN e-Sevai / CAN)",
+        "ta": "வருமானச் சான்றிதழ் (TN இ-சேவை / CAN மூலம்)"
+      },
+      {
+        "id": "community_cert",
+        "needs_can": true,
+        "en": "Community Certificate (via TN e-Sevai / CAN)",
+        "ta": "சாதிச் சான்றிதழ் (TN இ-சேவை / CAN மூலம்)"
+      },
+      {
+        "id": "bank_passbook",
+        "needs_can": false,
+        "en": "Bank Account Passbook & SHG Passbook (if member)",
+        "ta": "வங்கி கணக்கு புத்தகம் & சுய உதவிக்குழு புத்தகம்"
+      }
+    ],
+    "source_url": "https://www.tnesevai.tn.gov.in/Citizen",
+    "portal_label": {
+      "en": "TN e-Sevai Citizen Portal",
+      "ta": "TN இ-சேவை குடிமக்கள் தளம்"
+    },
+    "last_verified": "2026"
+  },
+  {
+    "id": "vetri-veedu-thittam",
+    "level": "state",
+    "category": "housing",
+    "name": {
+      "en": "Vetri Veedu Thittam (2026–27 Rural Housing)",
+      "ta": "வெற்றி வீடு திட்டம் (2026–27 ஊரக வீட்டுவசதி)"
+    },
+    "benefit": {
+      "en": "Financial assistance & subsidy to build a pucca concrete house in rural TN",
+      "ta": "கிராமப்புறங்களில் கான்கிரீட் வீடு கட்ட அரசு மானியம் மற்றும் நிதி உதவி"
+    },
+    "summary": {
+      "en": "Tamil Nadu rural housing initiative for 2026–27 supporting low-income families living in huts or damaged homes to construct safe concrete houses.",
+      "ta": "குடிசை அல்லது சேதமடைந்த வீடுகளில் வசிக்கும் குறைந்த வருமானக் குடும்பங்களுக்கு பாதுகாப்பான கான்கிரீட் வீடு கட்டும் திட்டம்."
+    },
+    "eligibility_rules": {
+      "min_age": 18,
+      "max_age": 100,
+      "genders": ["female", "male", "other"],
+      "occupations": ["homemaker", "farmer", "rural_worker", "self_employed", "unemployed", "salaried"],
+      "max_income_bracket": "1l_to_2_5l",
+      "requires_tn_certificate": true
+    },
+    "eligibility_notes": {
+      "en": "Rural resident owning a house-site patta (minimum ~300 sq.ft.) with no existing pucca concrete house in the family.",
+      "ta": "சொந்த வீட்டு மனை பட்டா (குறைந்தது 300 சதுர அடி) உள்ள, கான்கிரீட் வீடு இல்லாத கிராமப்புற குடும்பங்களுக்கு."
+    },
+    "required_documents": [
+      {
+        "id": "patta_chitta",
+        "needs_can": true,
+        "en": "House-site Patta / Chitta / Encumbrance Proof (via e-Sevai / CAN)",
+        "ta": "வீட்டு மனை பட்டா / சிட்டா (இ-சேவை / CAN மூலம்)"
+      },
+      {
+        "id": "aadhaar",
+        "needs_can": false,
+        "en": "Aadhaar Card of applicant & spouse",
+        "ta": "விண்ணப்பதாரர் மற்றும் துணைவரின் ஆதார் அட்டை"
+      },
+      {
+        "id": "ration_card",
+        "needs_can": false,
+        "en": "Smart Ration Card",
+        "ta": "ஸ்மார்ட் குடும்ப அட்டை"
+      },
+      {
+        "id": "income_cert",
+        "needs_can": true,
+        "en": "Income Certificate (via TN e-Sevai / CAN)",
+        "ta": "வருமானச் சான்றிதழ் (TN இ-சேவை / CAN மூலம்)"
+      },
+      {
+        "id": "bank_passbook",
+        "needs_can": false,
+        "en": "Bank Account Passbook (for stage-wise DBT)",
+        "ta": "வங்கி கணக்கு புத்தகம் (கட்ட வாரியான நிதி வரவு)"
+      }
+    ],
+    "source_url": "https://www.tnesevai.tn.gov.in/Citizen",
+    "portal_label": {
+      "en": "TN e-Sevai Citizen Portal",
+      "ta": "TN இ-சேவை குடிமக்கள் தளம்"
+    },
+    "last_verified": "2026"
+  },
+  {
+    "id": "pm-kisan",
+    "level": "central",
+    "category": "agriculture",
+    "name": {
+      "en": "PM-KISAN Samman Nidhi",
+      "ta": "பி.எம். கிசான் (PM-KISAN) சம்மான் நிதி"
+    },
+    "benefit": {
+      "en": "₹6,000 per year in 3 equal installments of ₹2,000",
+      "ta": "ஆண்டுக்கு ₹6,000 (₹2,000 வீதம் 3 தவணைகள்)"
+    },
+    "summary": {
+      "en": "Central government income support scheme transferred directly to landholding farmer families' bank accounts.",
+      "ta": "சொந்த விவசாய நிலம் உள்ள விவசாயக் குடும்பங்களுக்கு மத்திய அரசின் நேரடி நிதி உதவித் திட்டம்."
+    },
+    "eligibility_rules": {
+      "min_age": 18,
+      "max_age": 100,
+      "genders": ["female", "male", "other"],
+      "occupations": ["farmer"],
+      "max_income_bracket": "above_5l",
+      "requires_tn_certificate": true
+    },
+    "eligibility_notes": {
+      "en": "Must own cultivable agricultural land recorded in state land records. e-KYC completion and Aadhaar-linked bank account are mandatory.",
+      "ta": "சொந்த விவசாய நிலம் (பட்டா/சிட்டா) வைத்திருக்க வேண்டும். e-KYC மற்றும் ஆதார் இணைக்கப்பட்ட வங்கி கணக்கு கட்டாயம்."
+    },
+    "required_documents": [
+      {
+        "id": "aadhaar",
+        "needs_can": false,
+        "en": "Aadhaar Card (with e-KYC OTP completed)",
+        "ta": "ஆதார் அட்டை (e-KYC முடிந்தது)"
+      },
+      {
+        "id": "land_records",
+        "needs_can": true,
+        "en": "Agricultural Land Patta / Chitta / Adangal (TN e-Sevai / CAN)",
+        "ta": "விவசாய நில பட்டா / சிட்டா / அடங்கல் (இ-சேவை / CAN)"
+      },
+      {
+        "id": "bank_passbook",
+        "needs_can": false,
+        "en": "Bank Account Passbook (NPCI / Aadhaar-seeded)",
+        "ta": "வங்கி கணக்கு புத்தகம் (NPCI / ஆதார் இணைப்பு)"
+      },
+      {
+        "id": "mobile_num",
+        "needs_can": false,
+        "en": "Aadhaar-linked Mobile Number",
+        "ta": "ஆதாருடன் இணைக்கப்பட்ட மொபைல் எண்"
+      }
+    ],
+    "source_url": "https://pmkisan.gov.in",
+    "portal_label": {
+      "en": "PM-KISAN Official Portal",
+      "ta": "PM-KISAN அதிகாரப்பூர்வ தளம்"
+    },
+    "last_verified": "2026"
+  },
+  {
+    "id": "mudra-loan",
+    "level": "central",
+    "category": "business",
+    "name": {
+      "en": "PMMY — MUDRA Loan Scheme",
+      "ta": "முத்ரா கடன் திட்டம் (PMMY)"
+    },
+    "benefit": {
+      "en": "Collateral-free business loans up to ₹10 lakh (Shishu / Kishore / Tarun)",
+      "ta": "பிணையமில்லா தொழில் கடன் ₹10 லட்சம் வரை (சிசு / கிஷோர் / தருண்)"
+    },
+    "summary": {
+      "en": "Helps micro-entrepreneurs, shops, tailors, dairy units, and small businesses access affordable bank loans without collateral.",
+      "ta": "சிறு வணிகர்கள், கடைகள், தையல் மற்றும் சுய தொழில் தொடங்குவோருக்கு பிணையம் இல்லாத வங்கிக் கடன்."
+    },
+    "eligibility_rules": {
+      "min_age": 18,
+      "max_age": 65,
+      "genders": ["female", "male", "other"],
+      "occupations": ["self_employed", "unemployed", "farmer", "rural_worker"],
+      "max_income_bracket": "above_5l",
+      "requires_tn_certificate": false
+    },
+    "eligibility_notes": {
+      "en": "Non-farm micro/small enterprises in manufacturing, trading, or services (including allied agri activities). No collateral required.",
+      "ta": "உற்பத்தி, வணிகம் மற்றும் சேவை சார்ந்த சிறு தொழில்களுக்கு பிணையமின்றி கடன் வழங்கப்படும்."
+    },
+    "required_documents": [
+      {
+        "id": "aadhaar_pan",
+        "needs_can": false,
+        "en": "Aadhaar Card & PAN Card",
+        "ta": "ஆதார் அட்டை மற்றும் பான் கார்டு"
+      },
+      {
+        "id": "business_proof",
+        "needs_can": false,
+        "en": "Business Plan / Udyam Registration or Quotation",
+        "ta": "தொழில் திட்டம் / உத்யம் பதிவு அல்லது விலைப்பட்டியல்"
+      },
+      {
+        "id": "bank_statement",
+        "needs_can": false,
+        "en": "Last 6 Months Bank Statement",
+        "ta": "கடந்த 6 மாத வங்கி அறிக்கை"
+      },
+      {
+        "id": "address_proof",
+        "needs_can": false,
+        "en": "Address Proof (Ration Card / Voter ID / Electricity Bill)",
+        "ta": "முகவரி சான்று (குடும்ப அட்டை / வாக்காளர் அட்டை / மின் ரசீது)"
+      },
+      {
+        "id": "photo",
+        "needs_can": false,
+        "en": "2 Passport-size Photographs",
+        "ta": "2 பாஸ்போர்ட் அளவு புகைப்படங்கள்"
+      }
+    ],
+    "source_url": "https://www.jansamarth.in",
+    "portal_label": {
+      "en": "JanSamarth MUDRA Portal",
+      "ta": "ஜன்சமர்த் முத்ரா தளம்"
+    },
+    "last_verified": "2026"
+  }
+]

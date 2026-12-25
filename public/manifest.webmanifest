@@ -1,0 +1,11 @@
+{
+  "name": "Nalam AI — Tamil Nadu Welfare Navigator",
+  "short_name": "Nalam AI",
+  "description": "Mobile-first Tamil and English Government Welfare Scheme Navigator for residents of Tamil Nadu (2026–27).",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FAF9F6",
+  "theme_color": "#0F5C5C",
+  "lang": "en"
+}

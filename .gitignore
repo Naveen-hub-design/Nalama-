@@ -1,0 +1,40 @@
+# Dependencies
+node_modules/
+
+# Vite / Web build output
+dist/
+dist-ssr/
+
+# Logs & OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Environment & local secrets
+.env
+.env.*
+!.env.example
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Android build artifacts
+android/.gradle/
+android/build/
+android/app/build/
+android/captures/
+android/local.properties
+*.apk
+*.aab
+
+# iOS build artifacts
+ios/App/Pods/
+ios/App/build/
+ios/App/DerivedData/
+ios/App/CapApp-SPM/symlinks/
+*.xcworkspace/xcuserdata/
+*.xcodeproj/xcuserdata/
