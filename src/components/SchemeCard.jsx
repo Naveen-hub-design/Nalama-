@@ -64,7 +64,7 @@ export default function SchemeCard({ evaluation, lang, t, onOpen, checkedCount }
       </div>
 
       {/* Preliminary Eligibility State Badge */}
-      <div className="mb-2 flex items-center justify-between gap-2">
+      <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
         <span
           className={`inline-flex items-center gap-1 rounded-lg px-2 py-0.5 text-[11px] font-extrabold ${
             isLikely
@@ -91,7 +91,7 @@ export default function SchemeCard({ evaluation, lang, t, onOpen, checkedCount }
       </div>
 
       {/* Title */}
-      <h3 className="text-lg font-extrabold leading-snug text-gray-900">
+      <h3 className="break-words text-lg font-extrabold leading-snug text-gray-900">
         {scheme.name[lang]}
       </h3>
 
@@ -189,7 +189,7 @@ export default function SchemeCard({ evaluation, lang, t, onOpen, checkedCount }
           target="_blank"
           rel="noopener noreferrer"
           aria-label={scheme.portal_label[lang]}
-          className="flex min-h-[46px] items-center justify-center rounded-xl border border-teal-800/25 bg-teal-50 px-3 text-[#0F5C5C] transition hover:bg-teal-100"
+          className="flex min-h-[46px] min-w-[44px] shrink-0 items-center justify-center rounded-xl border border-teal-800/25 bg-teal-50 px-3 text-[#0F5C5C] transition hover:bg-teal-100"
         >
           <ExternalLink className="h-4 w-4" aria-hidden="true" />
         </a>

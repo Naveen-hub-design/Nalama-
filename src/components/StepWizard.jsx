@@ -115,7 +115,16 @@ export default function StepWizard({ step, setStep, profile, setProfile, onCompl
           </span>
           <span className="text-gray-500">{Math.round(progressPercent)}%</span>
         </div>
-        <div className="h-2.5 w-full overflow-hidden rounded-full bg-teal-900/10">
+        <div
+          className="h-2.5 w-full overflow-hidden rounded-full bg-teal-900/10"
+          role="progressbar"
+          aria-valuenow={step + 1}
+          aria-valuemin={1}
+          aria-valuemax={totalSteps}
+          aria-label={t.stepOf
+            .replace('{current}', String(step + 1))
+            .replace('{total}', String(totalSteps))}
+        >
           <div
             className="h-full rounded-full bg-[#C88A1E] transition-all duration-300 ease-out"
             style={{ width: `${progressPercent}%` }}
@@ -149,7 +158,11 @@ export default function StepWizard({ step, setStep, profile, setProfile, onCompl
         {step === 0 && (
           <div className="space-y-4">
             <div className="relative">
+              <label htmlFor="wizard-age-input" className="sr-only">
+                {t.steps.age.title}
+              </label>
               <input
+                id="wizard-age-input"
                 type="number"
                 inputMode="numeric"
                 min="15"
@@ -157,6 +170,8 @@ export default function StepWizard({ step, setStep, profile, setProfile, onCompl
                 value={profile.age}
                 onChange={(e) => handleAgeChange(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && handleNext()}
+                aria-invalid={ageError}
+                aria-describedby={ageError ? 'wizard-age-error' : undefined}
                 placeholder={t.steps.age.placeholder}
                 className="min-h-[58px] w-full rounded-xl border-2 border-gray-300 bg-gray-50 px-4 text-2xl font-bold text-gray-900 outline-none transition focus:border-[#0F5C5C] focus:bg-white focus:ring-2 focus:ring-teal-100"
               />
@@ -168,7 +183,7 @@ export default function StepWizard({ step, setStep, profile, setProfile, onCompl
             </div>
 
             {ageError && (
-              <p className="text-sm font-semibold text-red-600" role="alert">
+              <p id="wizard-age-error" className="text-sm font-semibold text-red-600" role="alert">
                 {t.steps.age.error}
               </p>
             )}
@@ -210,7 +225,8 @@ export default function StepWizard({ step, setStep, profile, setProfile, onCompl
                   key={gKey}
                   type="button"
                   onClick={() => setProfile((prev) => ({ ...prev, gender: gKey }))}
-                  className={`flex min-h-[56px] w-full items-center justify-between rounded-xl border-2 px-4 py-3 text-left text-base font-bold transition active:scale-[0.99] ${
+                  aria-pressed={selected}
+                  className={`flex min-h-[56px] w-full items-center justify-between gap-2 rounded-xl border-2 px-4 py-3 text-left text-base font-bold transition active:scale-[0.99] ${
                     selected
                       ? 'border-[#0F5C5C] bg-teal-50 text-[#0F5C5C] shadow-xs'
                       : 'border-gray-200 bg-white text-gray-800 hover:border-teal-500'
@@ -276,7 +292,8 @@ export default function StepWizard({ step, setStep, profile, setProfile, onCompl
                   key={iKey}
                   type="button"
                   onClick={() => setProfile((prev) => ({ ...prev, income: iKey }))}
-                  className={`flex min-h-[56px] w-full items-center justify-between rounded-xl border-2 px-4 py-3 text-left text-base font-bold transition active:scale-[0.99] ${
+                  aria-pressed={selected}
+                  className={`flex min-h-[56px] w-full items-center justify-between gap-2 rounded-xl border-2 px-4 py-3 text-left text-base font-bold transition active:scale-[0.99] ${
                     selected
                       ? 'border-[#0F5C5C] bg-teal-50 text-[#0F5C5C] shadow-xs'
                       : 'border-gray-200 bg-white text-gray-800 hover:border-teal-500'

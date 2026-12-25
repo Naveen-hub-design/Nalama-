@@ -148,7 +148,11 @@ export default function App() {
                   <h1 className="text-2xl font-extrabold leading-tight">
                     {t.results.title}
                   </h1>
-                  <p className="mt-1 flex items-center gap-1.5 text-sm font-semibold text-amber-200">
+                  <p
+                    role="status"
+                    aria-live="polite"
+                    className="mt-1 flex items-center gap-1.5 text-sm font-semibold text-amber-200"
+                  >
                     <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
                     <span>
                       {t.results.matchedCount
@@ -268,7 +272,8 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => setShowOtherSchemes((prev) => !prev)}
-                  className="flex min-h-[52px] w-full items-center justify-between rounded-2xl border border-gray-200 bg-white px-4 py-3 text-left shadow-xs transition hover:bg-gray-50"
+                  aria-expanded={showOtherSchemes}
+                  className="flex min-h-[52px] w-full items-center justify-between gap-2 rounded-2xl border border-gray-200 bg-white px-4 py-3 text-left shadow-xs transition hover:bg-gray-50"
                 >
                   <div>
                     <div className="text-sm font-extrabold text-gray-800">

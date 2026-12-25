@@ -32,8 +32,16 @@ export default function FollowUpPanel({
           if (!q) return null;
           const current = followUps[qId] || '';
           return (
-            <div key={qId} className="rounded-xl border border-gray-200 bg-[#FAF9F6] p-3">
-              <div className="mb-2 text-xs font-bold leading-snug text-gray-800">
+            <div
+              key={qId}
+              role="group"
+              aria-labelledby={`followup-label-${qId}`}
+              className="rounded-xl border border-gray-200 bg-[#FAF9F6] p-3"
+            >
+              <div
+                id={`followup-label-${qId}`}
+                className="mb-2 text-xs font-bold leading-snug text-gray-800 break-words"
+              >
                 {q.label[lang]}
               </div>
               <div className="flex flex-wrap gap-2">
@@ -45,7 +53,7 @@ export default function FollowUpPanel({
                       type="button"
                       onClick={() => onChange(qId, selected ? '' : opt.value)}
                       aria-pressed={selected}
-                      className={`min-h-[38px] rounded-lg border px-3 py-1.5 text-xs font-bold transition active:scale-95 ${
+                      className={`min-h-[44px] rounded-lg border px-3.5 py-2 text-xs font-bold transition active:scale-95 ${
                         selected
                           ? 'border-[#0F5C5C] bg-[#0F5C5C] text-white'
                           : 'border-gray-300 bg-white text-gray-700 hover:border-teal-600'

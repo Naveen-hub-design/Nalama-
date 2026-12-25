@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import {
   X,
   CheckCircle2,
@@ -26,7 +26,12 @@ export default function SchemeDetailModal({
   onToggleDoc,
   onClose,
 }) {
+  const closeBtnRef = useRef(null);
+
   useEffect(() => {
+    const previouslyFocused = document.activeElement;
+    closeBtnRef.current?.focus();
+
     const onKeyDown = (e) => {
       if (e.key === 'Escape') onClose();
     };
@@ -35,6 +40,9 @@ export default function SchemeDetailModal({
     return () => {
       window.removeEventListener('keydown', onKeyDown);
       document.body.style.overflow = '';
+      if (previouslyFocused && typeof previouslyFocused.focus === 'function') {
+        previouslyFocused.focus();
+      }
     };
   }, [onClose]);
 
@@ -96,17 +104,18 @@ export default function SchemeDetailModal({
             </div>
             <h2
               id="scheme-modal-title"
-              className="text-xl font-extrabold leading-snug text-gray-900"
+              className="break-words text-xl font-extrabold leading-snug text-gray-900"
             >
               {scheme.name[lang]}
             </h2>
           </div>
 
           <button
+            ref={closeBtnRef}
             type="button"
             onClick={onClose}
             aria-label={t.modal.close}
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gray-100 text-gray-700 transition hover:bg-gray-200"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gray-100 text-gray-700 transition hover:bg-gray-200"
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </button>
