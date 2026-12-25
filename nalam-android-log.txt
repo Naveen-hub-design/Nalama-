@@ -1,0 +1,147 @@
+--------- beginning of main
+12-25 23:56:48.143  9023  9023 E chromium: [ERROR:android_webview/browser/aw_browser_terminator.cc:176] Renderer process (9541) crash detected (code -1).
+12-25 23:56:52.962 24038 24156 E ion     : ioctl c0044901 failed with code -1: Invalid argument
+12-25 23:56:53.049 24038 24057 E OpenGLRenderer: fbcNotifyFrameComplete error: undefined symbol: fbcNotifyFrameComplete
+12-25 23:56:53.049 24038 24057 E OpenGLRenderer: fbcNotifyNoRender error: undefined symbol: fbcNotifyNoRender
+12-25 23:57:00.117 24038 24180 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:00.117 24038 24180 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:00.117 24038 24180 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:00.117 24038 24180 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:00.117 24038 24180 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:00.129 24038 24134 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:00.129 24038 24134 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:00.129 24038 24134 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:00.129 24038 24134 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:00.129 24038 24134 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:00.146 24038 24134 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:00.147 24038 24134 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:00.147 24038 24134 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:00.147 24038 24134 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:00.147 24038 24134 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:00.163 24038 24134 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:00.163 24038 24134 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:00.163 24038 24134 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:00.163 24038 24134 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:00.163 24038 24134 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:00.265 24038 24180 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:00.266 24038 24180 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:00.266 24038 24180 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:00.266 24038 24180 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:00.267 24038 24180 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:00.515 24038 24180 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:00.515 24038 24180 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:00.515 24038 24180 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:00.515 24038 24180 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:00.515 24038 24180 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:00.533 24038 24180 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:00.533 24038 24180 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:00.533 24038 24180 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:00.533 24038 24180 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:00.533 24038 24180 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:00.555 24038 24180 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:00.556 24038 24180 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:00.556 24038 24180 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:00.556 24038 24180 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:00.556 24038 24180 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:00.586 24038 24180 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:00.587 24038 24180 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:00.587 24038 24180 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:00.587 24038 24180 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:00.587 24038 24180 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:01.375 24038 24180 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:01.375 24038 24180 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:01.375 24038 24180 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:04.427 24038 24180 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:04.427 24038 24180 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:04.427 24038 24180 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:04.427 24038 24180 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:04.427 24038 24180 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:04.449 24038 24180 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:04.449 24038 24180 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:04.449 24038 24180 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:04.449 24038 24180 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:04.449 24038 24180 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:04.460 24038 24180 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:04.460 24038 24180 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:04.460 24038 24180 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:04.460 24038 24180 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:04.460 24038 24180 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:04.495 24038 24180 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:04.495 24038 24180 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:04.495 24038 24180 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:04.495 24038 24180 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:04.495 24038 24180 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:04.513 24038 24134 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:04.514 24038 24134 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:04.514 24038 24134 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:04.514 24038 24134 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:04.514 24038 24134 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:05.629 24038 24180 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:05.630 24038 24180 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:05.639 24038 24180 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:05.639 24038 24180 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:05.639 24038 24180 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:05.639 24038 24180 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:05.640 24038 24180 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:05.670 24038 24180 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:05.671 24038 24180 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:05.671 24038 24180 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:05.671 24038 24180 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:05.671 24038 24180 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:05.686 24038 24134 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:05.686 24038 24134 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:05.686 24038 24134 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:05.686 24038 24134 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:05.686 24038 24134 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:05.704 24038 24180 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:05.704 24038 24180 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:05.704 24038 24180 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:05.704 24038 24180 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:05.704 24038 24180 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:05.720 24038 24134 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:05.720 24038 24134 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:05.720 24038 24134 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:05.720 24038 24134 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:05.720 24038 24134 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:05.738 24038 24180 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:05.738 24038 24180 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:05.738 24038 24180 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:05.738 24038 24180 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:05.738 24038 24180 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:05.756 24038 24180 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:05.756 24038 24180 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:05.756 24038 24180 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:05.756 24038 24180 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:05.756 24038 24180 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:05.773 24038 24180 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:05.774 24038 24180 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:05.774 24038 24180 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:05.774 24038 24180 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:05.774 24038 24180 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:05.792 24038 24180 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:05.792 24038 24180 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:05.792 24038 24180 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:05.792 24038 24180 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:05.792 24038 24180 E IMGSRV  : :585: BufPoolFreeBuffer: fragment buffer for render surface still in use
+12-25 23:57:07.540 24038 24038 E Capacitor/Console: File:  - Line 794 - Msg: TypeError: Cannot read properties of undefined (reading 'whatsappBtn')
+12-25 23:57:07.543 24038 24038 E Capacitor/Console: File: https://localhost/assets/index-C9g9eW49.js - Line 282 - Msg: Uncaught TypeError: Cannot read properties of undefined (reading 'whatsappBtn')
+12-25 23:57:07.555 24038 24038 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught TypeError: Cannot read properties of undefined (reading 'whatsappBtn')","url":"https:\/\/localhost\/assets\/index-C9g9eW49.js","line":282,"col":5240,"errorObject":"{}"}}
+12-25 23:58:05.987 24205 24226 W SoLoader: Running a recovery step for libacra.so due to com.facebook.soloader.SoLoaderDSONotFoundError: couldn't find DSO to load: libacra.so
+12-25 23:58:05.987 24205 24226 W SoLoader: 	existing SO sources: 
+12-25 23:58:05.987 24205 24226 W SoLoader: 		SoSource 0: ApplicationSoSource[DirectorySoSource[root = /data/app/~~4XV7EAM-X4HvCGi2mRh4Bg==/com.facebook.services-CbLHXmQPj42wXlQ-nXQfGw==/lib/arm64 flags = 1]]
+12-25 23:58:05.987 24205 24226 W SoLoader: 		SoSource 1: DirectApkSoSource[root = [/data/app/~~4XV7EAM-X4HvCGi2mRh4Bg==/com.facebook.services-CbLHXmQPj42wXlQ-nXQfGw==/base.apk!/lib/arm64-v8a]]
+12-25 23:58:05.987 24205 24226 W SoLoader: 		SoSource 2: DirectorySoSource[root = /system/lib64 flags = 2]
+12-25 23:58:05.987 24205 24226 W SoLoader: 		SoSource 3: DirectorySoSource[root = /system/system_ext/lib64 flags = 2]
+12-25 23:58:05.987 24205 24226 W SoLoader: 		SoSource 4: DirectorySoSource[root = /vendor/lib64 flags = 2]
+12-25 23:58:05.987 24205 24226 W SoLoader: 	Native lib dir: /data/app/~~4XV7EAM-X4HvCGi2mRh4Bg==/com.facebook.services-CbLHXmQPj42wXlQ-nXQfGw==/lib/arm64
+12-25 23:58:05.988 24205 24226 W soloader.recovery.CheckBaseApkExists: Base apk exists: /data/app/~~4XV7EAM-X4HvCGi2mRh4Bg==/com.facebook.services-CbLHXmQPj42wXlQ-nXQfGw==/base.apk
+12-25 23:58:05.990 24205 24226 W SoLoader: Running a recovery step for libacra.so due to com.facebook.soloader.SoLoaderDSONotFoundError: couldn't find DSO to load: libacra.so
+12-25 23:58:05.990 24205 24226 W SoLoader: 	existing SO sources: 
+12-25 23:58:05.990 24205 24226 W SoLoader: 		SoSource 0: ApplicationSoSource[DirectorySoSource[root = /data/app/~~4XV7EAM-X4HvCGi2mRh4Bg==/com.facebook.services-CbLHXmQPj42wXlQ-nXQfGw==/lib/arm64 flags = 1]]
+12-25 23:58:05.990 24205 24226 W SoLoader: 		SoSource 1: DirectApkSoSource[root = [/data/app/~~4XV7EAM-X4HvCGi2mRh4Bg==/com.facebook.services-CbLHXmQPj42wXlQ-nXQfGw==/base.apk!/lib/arm64-v8a]]
+12-25 23:58:05.990 24205 24226 W SoLoader: 		SoSource 2: DirectorySoSource[root = /system/lib64 flags = 2]
+12-25 23:58:05.990 24205 24226 W SoLoader: 		SoSource 3: DirectorySoSource[root = /system/system_ext/lib64 flags = 2]
+12-25 23:58:05.990 24205 24226 W SoLoader: 		SoSource 4: DirectorySoSource[root = /vendor/lib64 flags = 2]
+12-25 23:58:05.990 24205 24226 W SoLoader: 	Native lib dir: /data/app/~~4XV7EAM-X4HvCGi2mRh4Bg==/com.facebook.services-CbLHXmQPj42wXlQ-nXQfGw==/lib/arm64
+12-25 23:58:05.990 24205 24226 E SoLoader: Checking /data/app missing libraries.
+12-25 23:58:05.990 24205 24226 E SoLoader: Successfully recovered from /data/app disk failure.

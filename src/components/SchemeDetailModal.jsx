@@ -74,10 +74,14 @@ export default function SchemeDetailModal({
   const canNativeShare =
     typeof navigator !== 'undefined' && typeof navigator.share === 'function';
 
+  const shareLabels = t?.share || {};
+
   const handlePrintPdf = () => {
     const res = openSchemePdfPrint(scheme, lang);
     setShareFeedback(
-      res.method === 'print_window' ? t.pwa.share.pdfOpened : t.pwa.share.pdfFallback,
+      res.method === 'print_window'
+        ? shareLabels.pdfOpened || 'A4 PDF print view opened.'
+        : shareLabels.pdfFallback || 'Downloaded printable A4 file.',
     );
   };
 
@@ -88,7 +92,7 @@ export default function SchemeDetailModal({
       url: APP_URL,
     });
     if (res.shared) {
-      setShareFeedback(t.pwa.share.sharedOk);
+      setShareFeedback(shareLabels.sharedOk || 'Shared successfully.');
     }
   };
 
@@ -355,7 +359,7 @@ export default function SchemeDetailModal({
                 className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-xl border border-[#0F5C5C] bg-teal-50 px-3 py-2 text-xs font-bold text-[#0F5C5C] transition hover:bg-teal-100 active:scale-95"
               >
                 <Printer className="h-4 w-4 shrink-0" aria-hidden="true" />
-                <span>{t.pwa.share.downloadPdf}</span>
+                <span>{shareLabels.downloadPdf || 'Print / PDF'}</span>
               </button>
 
               <a
@@ -365,7 +369,7 @@ export default function SchemeDetailModal({
                 className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-xl border border-emerald-700/30 bg-emerald-50 px-3 py-2 text-xs font-bold text-emerald-800 transition hover:bg-emerald-100 active:scale-95"
               >
                 <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
-                <span>{t.pwa.share.whatsappBtn}</span>
+                <span>{shareLabels.whatsappBtn || 'WhatsApp'}</span>
               </a>
 
               {canNativeShare && (
@@ -375,7 +379,7 @@ export default function SchemeDetailModal({
                   className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-gray-300 bg-gray-50 px-3 py-2 text-xs font-bold text-gray-800 transition hover:bg-gray-100 active:scale-95"
                 >
                   <Share2 className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  <span>{t.pwa.share.nativeShareBtn}</span>
+                  <span>{shareLabels.nativeShareBtn || 'Share'}</span>
                 </button>
               )}
             </div>
@@ -388,7 +392,7 @@ export default function SchemeDetailModal({
                 className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-xl border border-amber-300 bg-amber-50 px-3 py-2 text-xs font-bold text-amber-900 transition hover:bg-amber-100 active:scale-95"
               >
                 <MessageCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                <span>{t.pwa.share.bilingualSummaryBtn}</span>
+                <span>{shareLabels.bilingualSummaryBtn || 'Bilingual Summary'}</span>
               </a>
 
               <a
@@ -400,7 +404,7 @@ export default function SchemeDetailModal({
                 className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-xl border border-gray-300 bg-white px-3 py-2 text-xs font-bold text-gray-800 transition hover:bg-gray-100 active:scale-95"
               >
                 <ListChecks className="h-4 w-4 shrink-0" aria-hidden="true" />
-                <span>{t.pwa.share.shareChecklistBtn}</span>
+                <span>{shareLabels.shareChecklistBtn || 'Share Checklist'}</span>
               </a>
             </div>
 
@@ -411,10 +415,12 @@ export default function SchemeDetailModal({
                 onChange={(e) => setIncludeProgress(e.target.checked)}
                 className="h-4 w-4 rounded border-gray-300 accent-[#0F5C5C]"
               />
-              <span>{t.pwa.share.includeProgressLabel}</span>
+              <span>{shareLabels.includeProgressLabel || 'Include checklist progress'}</span>
             </label>
 
-            <p className="mt-1 text-[11px] text-gray-500">{t.pwa.share.shareNote}</p>
+            <p className="mt-1 text-[11px] text-gray-500">
+              {shareLabels.shareNote || 'Text link only — no PDF file or private profile data is attached.'}
+            </p>
 
             {shareFeedback && (
               <p

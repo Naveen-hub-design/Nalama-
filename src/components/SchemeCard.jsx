@@ -190,8 +190,8 @@ export default function SchemeCard({ evaluation, lang, t, onOpen, checkedCount }
           href={buildWhatsAppUrl(buildSchemeShareText(scheme, lang))}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label={`${t.pwa.share.whatsappBtn}: ${scheme.name[lang]}`}
-          title={t.pwa.share.whatsappBtn}
+          aria-label={`${t?.share?.whatsappBtn || 'WhatsApp'}: ${scheme.name[lang]}`}
+          title={t?.share?.whatsappBtn || 'WhatsApp'}
           className="flex min-h-[46px] min-w-[44px] shrink-0 items-center justify-center rounded-xl border border-emerald-700/25 bg-emerald-50 px-3 text-emerald-700 transition hover:bg-emerald-100"
         >
           <Share2 className="h-4 w-4" aria-hidden="true" />
