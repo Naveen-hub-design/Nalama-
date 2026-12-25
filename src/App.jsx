@@ -73,6 +73,33 @@ export default function App() {
     }
   }, [checkedDocsByScheme]);
 
+  // Android / browser hardware back-button support:
+  // Closes open modal first, then returns from Results -> Wizard -> previous step.
+  useEffect(() => {
+    const handlePopState = () => {
+      if (selectedEvaluation) {
+        setSelectedEvaluation(null);
+      } else if (showResults) {
+        setShowResults(false);
+      } else if (step > 0) {
+        setStep((prev) => Math.max(0, prev - 1));
+      }
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, [selectedEvaluation, showResults, step]);
+
+  useEffect(() => {
+    if (selectedEvaluation || showResults || step > 0) {
+      if (window.history.state?.nalamDepth !== `${step}-${showResults}-${Boolean(selectedEvaluation)}`) {
+        window.history.pushState(
+          { nalamDepth: `${step}-${showResults}-${Boolean(selectedEvaluation)}` },
+          '',
+        );
+      }
+    }
+  }, [selectedEvaluation, showResults, step]);
+
   const { likelyEligible, moreInfo, ineligible, activeFollowUpIds } = useMemo(
     () => matchSchemes(schemesData, profile, followUps),
     [profile, followUps],

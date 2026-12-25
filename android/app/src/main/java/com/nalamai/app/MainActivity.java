@@ -1,4 +1,4 @@
-package in.nalam.ai;
+package com.nalamai.app;
 
 import android.os.Bundle;
 import androidx.activity.EdgeToEdge;

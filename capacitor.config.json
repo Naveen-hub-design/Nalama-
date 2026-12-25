@@ -1,5 +1,5 @@
 {
-  "appId": "in.nalam.ai",
+  "appId": "com.nalamai.app",
   "appName": "Nalam AI",
   "webDir": "dist",
   "server": {
@@ -9,6 +9,11 @@
     "StatusBar": {
       "style": "LIGHT",
       "backgroundColor": "#0F5C5C"
+    },
+    "SplashScreen": {
+      "launchAutoHide": true,
+      "backgroundColor": "#0F5C5C",
+      "showSpinner": false
     }
   }
 }
