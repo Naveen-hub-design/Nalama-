@@ -16,6 +16,7 @@ import StepWizard from './components/StepWizard';
 import FollowUpPanel from './components/FollowUpPanel';
 import SchemeCard from './components/SchemeCard';
 import SchemeDetailModal from './components/SchemeDetailModal';
+import PwaStatusBar from './components/PwaStatusBar';
 
 const STORAGE_KEY_LANG = 'nalam_ai_lang';
 const STORAGE_KEY_DOCS = 'nalam_ai_docs_v1';
@@ -126,7 +127,9 @@ export default function App() {
         }}
       />
 
-      <main className="mx-auto max-w-lg px-4 pb-12 pt-5">
+      <PwaStatusBar t={t} />
+
+      <main className="mx-auto max-w-lg px-4 pb-12 pt-3">
         {!showResults ? (
           <StepWizard
             step={step}

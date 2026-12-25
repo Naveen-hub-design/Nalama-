@@ -113,6 +113,20 @@ export const translations = {
     },
     disclaimer:
       'Preliminary guidance only — Nalam AI does not guarantee government approval. Final eligibility is determined solely by official Tamil Nadu / Central department portals and local records.',
+    pwa: {
+      onlineLabel: 'Online',
+      offlineLabel: 'Offline Mode',
+      offlineMessage:
+        'You are offline. Bundled scheme details, eligibility matching, and your document checklist still work. External government portals require an internet connection.',
+      installBtn: 'Install App',
+      installHint:
+        'Tip: To install Nalam AI on your phone, use your browser menu → Add to Home Screen (iOS Safari: Share → Add to Home Screen).',
+      updateTitle: 'New version available',
+      updateBody:
+        'A fresh version of Nalam AI is ready. Your saved checklist will be kept safely.',
+      updateBtn: 'Update Now',
+      dismissUpdate: 'Dismiss update notice',
+    },
   },
   ta: {
     brand: 'நலம் AI',
@@ -228,5 +242,19 @@ export const translations = {
     },
     disclaimer:
       'இது முதற்கட்ட வழிகாட்டுதலுக்கு மட்டுமே — அரசு ஒப்புதலை நலம் AI உறுதிப்படுத்தாது. இறுதித் தகுதி அந்தந்த தமிழ்நாடு / மத்திய அரசுத் துறை தளம் மற்றும் உள்ளூர் ஆவணங்களின் அடிப்படையில் மட்டுமே முடிவு செய்யப்படும்.',
+    pwa: {
+      onlineLabel: 'இணையம் இணைந்துள்ளது',
+      offlineLabel: 'இணையமில்லா நிலை (Offline)',
+      offlineMessage:
+        'இணைய இணைப்பு இல்லை. சேமிக்கப்பட்ட திட்ட விவரங்கள், தகுதிச் சரிபார்ப்பு மற்றும் ஆவணப் பட்டியல் தொடர்ந்து செயல்படும். அரசு இணையதளங்களைத் திறக்க இணையம் தேவை.',
+      installBtn: 'செயலியை நிறுவு',
+      installHint:
+        'குறிப்பு: நலம் AI-ஐ போனில் நிறுவ, உலாவி மெனுவில் “Add to Home Screen” என்பதைத் தேர்வு செய்யவும்.',
+      updateTitle: 'புதிய பதிப்பு தயாராக உள்ளது',
+      updateBody:
+        'நலம் AI-இன் புதிய பதிப்பு வந்துள்ளது. உங்கள் ஆவணப் பட்டியல் பாதுகாப்பாக இருக்கும்.',
+      updateBtn: 'இப்போது புதுப்பி',
+      dismissUpdate: 'புதுப்பிப்பு அறிவிப்பை மூடு',
+    },
   },
 };
