@@ -9,16 +9,20 @@ import {
   CheckCircle2,
   HelpCircle,
   SearchX,
+  ArrowLeft,
 } from 'lucide-react';
 import schemesData from './data/schemes.json';
 import { translations } from './data/translations';
 import { matchSchemes } from './utils/matchingEngine';
 import Header from './components/Header';
+import HomePage from './components/HomePage';
+import ExploreSchemes from './components/ExploreSchemes';
 import StepWizard from './components/StepWizard';
 import FollowUpPanel from './components/FollowUpPanel';
 import SchemeCard from './components/SchemeCard';
 import SchemeDetailModal from './components/SchemeDetailModal';
 import PwaStatusBar from './components/PwaStatusBar';
+import Footer from './components/Footer';
 
 const STORAGE_KEY_LANG = 'nalam_ai_lang';
 const STORAGE_KEY_DOCS = 'nalam_ai_docs_v1';
@@ -40,21 +44,23 @@ export default function App() {
     }
   });
 
+  // Views: 'home' | 'wizard' | 'explore' | 'results'
+  const [view, setView] = useState('home');
   const [step, setStep] = useState(0);
-  const [showResults, setShowResults] = useState(false);
+  const [selectedCategory, setSelectedCategory] = useState('all');
   const [profile, setProfile] = useState(DEFAULT_PROFILE);
   const [followUps, setFollowUps] = useState({});
   const [selectedEvaluation, setSelectedEvaluation] = useState(null);
   const [showOtherSchemes, setShowOtherSchemes] = useState(false);
   const [exitToastVisible, setExitToastVisible] = useState(false);
 
-  const navRef = useRef({ selectedEvaluation: null, showResults: false, step: 0 });
+  const navRef = useRef({ selectedEvaluation: null, view: 'home', step: 0 });
   const lastBackTimeRef = useRef(0);
   const exitTimerRef = useRef(null);
 
   useEffect(() => {
-    navRef.current = { selectedEvaluation, showResults, step };
-  }, [selectedEvaluation, showResults, step]);
+    navRef.current = { selectedEvaluation, view, step };
+  }, [selectedEvaluation, view, step]);
 
   const [checkedDocsByScheme, setCheckedDocsByScheme] = useState(() => {
     try {
@@ -85,27 +91,34 @@ export default function App() {
   }, [checkedDocsByScheme]);
 
   // Native Android Back Button (via @capacitor/app) vs Web Browser history.
-  // Strictly separated to prevent duplicate listeners or history/native conflicts.
   useEffect(() => {
+    const goBackOneLevel = () => {
+      const cur = navRef.current;
+      if (cur.selectedEvaluation) {
+        setSelectedEvaluation(null);
+        return true;
+      }
+      if (cur.view === 'results') {
+        setView('wizard');
+        return true;
+      }
+      if (cur.view === 'wizard' && cur.step > 0) {
+        setStep((prev) => Math.max(0, prev - 1));
+        return true;
+      }
+      if (cur.view === 'wizard' || cur.view === 'explore') {
+        setView('home');
+        return true;
+      }
+      return false;
+    };
+
     if (Capacitor.isNativePlatform()) {
       let listenerHandle = null;
       let cancelled = false;
 
       CapApp.addListener('backButton', () => {
-        const cur = navRef.current;
-        if (cur.selectedEvaluation) {
-          setSelectedEvaluation(null);
-          return;
-        }
-        if (cur.showResults) {
-          setShowResults(false);
-          return;
-        }
-        if (cur.step > 0) {
-          setStep((prev) => Math.max(0, prev - 1));
-          return;
-        }
-        // Deliberate double-back-to-exit on initial screen
+        if (goBackOneLevel()) return;
         const now = Date.now();
         if (now - lastBackTimeRef.current < 2200) {
           CapApp.exitApp();
@@ -130,16 +143,8 @@ export default function App() {
       };
     }
 
-    // Web browser only: normal popstate navigation
     const handlePopState = () => {
-      const cur = navRef.current;
-      if (cur.selectedEvaluation) {
-        setSelectedEvaluation(null);
-      } else if (cur.showResults) {
-        setShowResults(false);
-      } else if (cur.step > 0) {
-        setStep((prev) => Math.max(0, prev - 1));
-      }
+      goBackOneLevel();
     };
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
@@ -147,13 +152,13 @@ export default function App() {
 
   useEffect(() => {
     if (Capacitor.isNativePlatform()) return;
-    if (selectedEvaluation || showResults || step > 0) {
-      const stateKey = `${step}-${showResults}-${Boolean(selectedEvaluation)}`;
+    if (selectedEvaluation || view !== 'home' || step > 0) {
+      const stateKey = `${view}-${step}-${Boolean(selectedEvaluation)}`;
       if (window.history.state?.nalamDepth !== stateKey) {
         window.history.pushState({ nalamDepth: stateKey }, '');
       }
     }
-  }, [selectedEvaluation, showResults, step]);
+  }, [selectedEvaluation, view, step]);
 
   const { likelyEligible, moreInfo, ineligible, activeFollowUpIds } = useMemo(
     () => matchSchemes(schemesData, profile, followUps),
@@ -184,48 +189,119 @@ export default function App() {
     return Object.values(schemeDocs).filter(Boolean).length;
   };
 
+  const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  const handleNavigate = (target) => {
+    if (target === 'home') {
+      setView('home');
+      scrollToTop();
+      return;
+    }
+    if (target === 'explore') {
+      setSelectedCategory('all');
+      setView('explore');
+      scrollToTop();
+      return;
+    }
+    if (target === 'wizard') {
+      setView('wizard');
+      scrollToTop();
+      return;
+    }
+    if (target === 'how-it-works' || target === 'about' || target === 'faq') {
+      setView('home');
+      setTimeout(() => {
+        document.getElementById(target)?.scrollIntoView({ behavior: 'smooth' });
+      }, 60);
+    }
+  };
+
+  const handleSelectCategory = (catKey) => {
+    setSelectedCategory(catKey);
+    setView('explore');
+    scrollToTop();
+  };
+
   const handleReset = () => {
     setProfile(DEFAULT_PROFILE);
     setFollowUps({});
     setStep(0);
-    setShowResults(false);
+    setView('wizard');
     setSelectedEvaluation(null);
     setShowOtherSchemes(false);
+    scrollToTop();
   };
 
   const handleEditAnswers = () => {
-    setShowResults(false);
+    setView('wizard');
     setStep(0);
+    scrollToTop();
   };
 
   return (
-    <div className="min-h-screen bg-[#FAF9F6] text-gray-900">
+    <div className="flex min-h-screen flex-col bg-[#FAF9F6] text-gray-900">
       <Header
         lang={lang}
         onToggleLang={handleToggleLang}
         t={t}
-        onGoHome={() => {
-          if (showResults) setShowResults(false);
-        }}
+        onNavigate={handleNavigate}
+        activeView={view}
       />
 
       <PwaStatusBar t={t} />
 
-      <main className="mx-auto max-w-lg px-4 pb-12 pt-3">
-        {!showResults ? (
-          <StepWizard
-            step={step}
-            setStep={setStep}
-            profile={profile}
-            setProfile={setProfile}
-            onComplete={() => {
-              setShowResults(true);
-              window.scrollTo({ top: 0, behavior: 'smooth' });
-            }}
+      <main className="flex-1">
+        {view === 'home' && (
+          <HomePage
+            schemes={schemesData}
+            lang={lang}
             t={t}
+            onStartWizard={() => handleNavigate('wizard')}
+            onExplore={() => handleNavigate('explore')}
+            onSelectCategory={handleSelectCategory}
           />
-        ) : (
-          <div className="space-y-5 animate-fade-in">
+        )}
+
+        {view === 'explore' && (
+          <ExploreSchemes
+            schemes={schemesData}
+            lang={lang}
+            t={t}
+            selectedCategory={selectedCategory}
+            onSelectCategory={setSelectedCategory}
+            onStartWizard={() => handleNavigate('wizard')}
+            onBackHome={() => handleNavigate('home')}
+            getCheckedCount={getCheckedCount}
+            onOpenScheme={setSelectedEvaluation}
+          />
+        )}
+
+        {view === 'wizard' && (
+          <div className="mx-auto max-w-lg px-4 pb-12 pt-5">
+            <button
+              type="button"
+              onClick={() => handleNavigate('home')}
+              className="mb-3 inline-flex min-h-[38px] items-center gap-1.5 text-xs font-bold text-[#0F5C5C] hover:underline"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>{t.explore.backHome}</span>
+            </button>
+            <StepWizard
+              step={step}
+              setStep={setStep}
+              profile={profile}
+              setProfile={setProfile}
+              onComplete={() => {
+                setView('results');
+                scrollToTop();
+              }}
+              t={t}
+            />
+          </div>
+        )}
+
+        {view === 'results' && (
+          <div className="mx-auto max-w-2xl space-y-5 px-4 pb-12 pt-5 animate-fade-in">
             {/* Results Summary Banner */}
             <section className="rounded-2xl bg-gradient-to-br from-[#0F5C5C] to-[#0A4242] p-5 text-white shadow-sm">
               <div className="flex items-start justify-between gap-3">
@@ -393,12 +469,9 @@ export default function App() {
             )}
           </div>
         )}
-
-        {/* Footer Disclaimer */}
-        <footer className="mt-8 border-t border-gray-200 pt-4 text-center text-xs leading-relaxed text-gray-500">
-          {t.disclaimer}
-        </footer>
       </main>
+
+      <Footer t={t} onNavigate={handleNavigate} />
 
       {/* Scheme Detail & Checklist Modal */}
       {selectedEvaluation && (

@@ -67,7 +67,7 @@ export default function PwaStatusBar({ t }) {
   };
 
   return (
-    <div className="mx-auto max-w-lg space-y-2 px-4 pt-3">
+    <div className="mx-auto max-w-6xl space-y-2 px-4 pt-3 sm:px-6">
       {/* Compact connectivity & optional install row */}
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span
