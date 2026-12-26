@@ -57,7 +57,7 @@ export const FOLLOW_UP_QUESTIONS = {
       { value: 'no', en: 'No', ta: 'இல்லை' },
     ],
     evaluate: (answer) => {
-      if (!answer) return { status: 'missing', en: 'Confirm Tamil Nadu residency', ta: 'தமிழ்நாடு வசிப்பை உறுதிப்படுத்தவும்' };
+      if (!hasFollowUpAnswer(answer)) return { status: 'missing', en: 'Confirm Tamil Nadu residency', ta: 'தமிழ்நாடு வசிப்பை உறுதிப்படுத்தவும்' };
       if (answer === 'yes') return { status: 'pass', en: 'Tamil Nadu resident', ta: 'தமிழ்நாடு வசிப்பாளர்' };
       return { status: 'fail', en: 'Requires Tamil Nadu residency', ta: 'தமிழ்நாடு வசிப்பு அவசியம்' };
     },
@@ -73,7 +73,7 @@ export const FOLLOW_UP_QUESTIONS = {
       { value: 'no', en: 'No (Town / City)', ta: 'இல்லை (நகரம்)' },
     ],
     evaluate: (answer) => {
-      if (!answer) return { status: 'missing', en: 'Confirm rural Village Panchayat residence', ta: 'கிராம ஊராட்சி வசிப்பை உறுதிப்படுத்தவும்' };
+      if (!hasFollowUpAnswer(answer)) return { status: 'missing', en: 'Confirm rural Village Panchayat residence', ta: 'கிராம ஊராட்சி வசிப்பை உறுதிப்படுத்தவும்' };
       if (answer === 'yes') return { status: 'pass', en: 'Lives in a rural Village Panchayat', ta: 'கிராம ஊராட்சியில் வசிக்கிறார்' };
       return { status: 'fail', en: 'For rural Village Panchayat residents only', ta: 'கிராம ஊராட்சி வசிப்பாளர்களுக்கு மட்டுமே' };
     },
@@ -89,7 +89,7 @@ export const FOLLOW_UP_QUESTIONS = {
       { value: 'no', en: 'No / excluded', ta: 'இல்லை / விலக்கு உள்ளது' },
     ],
     evaluate: (answer) => {
-      if (!answer) return { status: 'missing', en: 'Confirm KMUT household exclusions (electricity, land, car, govt job)', ta: 'KMUT குடும்ப விலக்கு விதிகளை உறுதிப்படுத்தவும்' };
+      if (!hasFollowUpAnswer(answer)) return { status: 'missing', en: 'Confirm KMUT household exclusions (electricity, land, car, govt job)', ta: 'KMUT குடும்ப விலக்கு விதிகளை உறுதிப்படுத்தவும்' };
       if (answer === 'yes') return { status: 'pass', en: 'Meets KMUT household exclusion checks (self-declared)', ta: 'KMUT குடும்ப விலக்கு விதிகளுக்குப் பொருந்துகிறது (சுய அறிவிப்பு)' };
       return { status: 'fail', en: 'Does not meet KMUT household criteria', ta: 'KMUT குடும்பத் தகுதி விதிகளுக்குப் பொருந்தவில்லை' };
     },
@@ -105,7 +105,7 @@ export const FOLLOW_UP_QUESTIONS = {
       { value: 'no', en: 'No (Private school)', ta: 'இல்லை (தனியார் பள்ளி)' },
     ],
     evaluate: (answer) => {
-      if (!answer) return { status: 'missing', en: 'Confirm Classes 6–12 Govt/Aided school history', ta: '6–12 அரசு / உதவி பெறும் பள்ளிப் படிப்பை உறுதிப்படுத்தவும்' };
+      if (!hasFollowUpAnswer(answer)) return { status: 'missing', en: 'Confirm Classes 6–12 Govt/Aided school history', ta: '6–12 அரசு / உதவி பெறும் பள்ளிப் படிப்பை உறுதிப்படுத்தவும்' };
       if (answer === 'yes') return { status: 'pass', en: 'Studied Classes 6–12 in Govt/Aided (TM) school', ta: '6–12 அரசு / உதவி பெறும் (தமிழ் வழி) பள்ளியில் படித்தார்' };
       return { status: 'fail', en: 'Requires Classes 6–12 in TN Govt/Aided (TM) school', ta: '6–12 TN அரசு / உதவி பெறும் (தமிழ் வழி) பள்ளி அவசியம்' };
     },
@@ -121,7 +121,7 @@ export const FOLLOW_UP_QUESTIONS = {
       { value: 'no', en: 'No (Distance / Open)', ta: 'இல்லை (தொலைதூரக் கல்வி)' },
     ],
     evaluate: (answer) => {
-      if (!answer) return { status: 'missing', en: 'Confirm regular (non-distance) course mode', ta: 'வழக்கமான (Regular) படிப்பை உறுதிப்படுத்தவும்' };
+      if (!hasFollowUpAnswer(answer)) return { status: 'missing', en: 'Confirm regular (non-distance) course mode', ta: 'வழக்கமான (Regular) படிப்பை உறுதிப்படுத்தவும்' };
       if (answer === 'yes') return { status: 'pass', en: 'Enrolled in regular higher education course', ta: 'வழக்கமான உயர்கல்விப் படிப்பில் உள்ளார்' };
       return { status: 'fail', en: 'Distance / Open University courses are excluded', ta: 'தொலைதூர / திறந்தநிலைப் படிப்புகளுக்கு விலக்கு' };
     },
@@ -137,7 +137,7 @@ export const FOLLOW_UP_QUESTIONS = {
       { value: 'no', en: 'No (Private unaided)', ta: 'இல்லை (தனியார் சுயநிதி)' },
     ],
     evaluate: (answer) => {
-      if (!answer) return { status: 'missing', en: 'Confirm Govt or Govt-Aided college enrollment', ta: 'அரசு / உதவி பெறும் கல்லூரி சேர்க்கையை உறுதிப்படுத்தவும்' };
+      if (!hasFollowUpAnswer(answer)) return { status: 'missing', en: 'Confirm Govt or Govt-Aided college enrollment', ta: 'அரசு / உதவி பெறும் கல்லூரி சேர்க்கையை உறுதிப்படுத்தவும்' };
       if (answer === 'yes') return { status: 'pass', en: 'Enrolled in Govt/Aided higher education institution', ta: 'அரசு / உதவி பெறும் கல்லூரியில் படிக்கிறார்' };
       return { status: 'fail', en: 'For Govt/Aided college students only', ta: 'அரசு / உதவி பெறும் கல்லூரி மாணவர்களுக்கு மட்டுமே' };
     },
@@ -154,7 +154,7 @@ export const FOLLOW_UP_QUESTIONS = {
       { value: 'other', en: 'Already received / Other', ta: 'ஏற்கனவே பெற்றவர் / பிற' },
     ],
     evaluate: (answer) => {
-      if (!answer) return { status: 'missing', en: 'Confirm current year of study', ta: 'படிப்பு ஆண்டை உறுதிப்படுத்தவும்' };
+      if (!hasFollowUpAnswer(answer)) return { status: 'missing', en: 'Confirm current year of study', ta: 'படிப்பு ஆண்டை உறுதிப்படுத்தவும்' };
       if (answer === 'yr_1_2' || answer === 'yr_3_4_missed') return { status: 'pass', en: 'Matches Vetri Laptop target year cohort', ta: 'வெற்றி மடிக்கணினி இலக்கு ஆண்டுடன் பொருந்துகிறது' };
       return { status: 'fail', en: 'Target cohort is 1st/2nd yr (or missed 3rd/4th yr)', ta: 'இலக்குப் பிரிவு 1/2 ஆம் ஆண்டு (அல்லது விடுபட்ட 3/4 ஆம் ஆண்டு)' };
     },
@@ -171,7 +171,7 @@ export const FOLLOW_UP_QUESTIONS = {
       { value: 'above_2_5', en: 'Above ₹2.50 lakh', ta: '₹2.50 லட்சத்திற்கு மேல்' },
     ],
     evaluate: (answer) => {
-      if (!answer) return { status: 'missing', en: 'Confirm exact income bracket (conflicting ₹1.20L vs ₹2.50L sources)', ta: 'வருமான வரம்பை உறுதிப்படுத்தவும் (₹1.20 ல. / ₹2.50 ல. வேறுபாடு)' };
+      if (!hasFollowUpAnswer(answer)) return { status: 'missing', en: 'Confirm exact income bracket (conflicting ₹1.20L vs ₹2.50L sources)', ta: 'வருமான வரம்பை உறுதிப்படுத்தவும் (₹1.20 ல. / ₹2.50 ல. வேறுபாடு)' };
       if (answer === 'below_1_2') return { status: 'pass', en: 'Meets both legacy ₹1.20L and revised ₹2.50L thresholds', ta: '₹1.20 ல. மற்றும் ₹2.50 ல. ஆகிய இரு வரம்புகளுக்கும் பொருந்துகிறது' };
       if (answer === '1_2_to_2_5') return { status: 'missing', en: 'Within ₹2.50L announcement, but confirm current G.O. at district center (G.O. 560 lists ₹1.20L)', ta: '₹2.50 ல. அறிவிப்புக்குள் உள்ளது; ஆனால் மாவட்ட மையத்தில் அரசாணையை உறுதிப்படுத்தவும்' };
       return { status: 'fail', en: 'Above ₹2.50 lakh ceiling', ta: '₹2.50 லட்சம் வரம்பிற்கு மேல்' };
@@ -188,7 +188,7 @@ export const FOLLOW_UP_QUESTIONS = {
       { value: 'no', en: 'No (own land/livestock)', ta: 'இல்லை (நிலம்/கால்நடை உள்ளது)' },
     ],
     evaluate: (answer) => {
-      if (!answer) return { status: 'missing', en: 'Confirm no agricultural land, no major livestock & no prior benefit', ta: 'நிலம், கால்நடை மற்றும் முந்தைய பலன் இல்லை என்பதை உறுதிப்படுத்தவும்' };
+      if (!hasFollowUpAnswer(answer)) return { status: 'missing', en: 'Confirm no agricultural land, no major livestock & no prior benefit', ta: 'நிலம், கால்நடை மற்றும் முந்தைய பலன் இல்லை என்பதை உறுதிப்படுத்தவும்' };
       if (answer === 'yes') return { status: 'pass', en: 'Meets landless / no-livestock condition', ta: 'நிலமற்ற / கால்நடை இல்லாத நிபந்தனைக்குப் பொருந்துகிறது' };
       return { status: 'fail', en: 'For landless women without existing major livestock', ta: 'விவசாய நிலம் / பெரிய கால்நடை இல்லாத பெண்களுக்கு மட்டுமே' };
     },
@@ -204,7 +204,7 @@ export const FOLLOW_UP_QUESTIONS = {
       { value: 'no', en: 'No (have pucca house)', ta: 'இல்லை (கான்கிரீட் வீடு உள்ளது)' },
     ],
     evaluate: (answer) => {
-      if (!answer) return { status: 'missing', en: 'Confirm current kutcha house condition & house-site patta', ta: 'குடிசை வீட்டு நிலை & வீட்டு மனை பட்டாவை உறுதிப்படுத்தவும்' };
+      if (!hasFollowUpAnswer(answer)) return { status: 'missing', en: 'Confirm current kutcha house condition & house-site patta', ta: 'குடிசை வீட்டு நிலை & வீட்டு மனை பட்டாவை உறுதிப்படுத்தவும்' };
       if (answer === 'yes') return { status: 'pass', en: 'Lives in kutcha house with site proof (pending BDO survey)', ta: 'குடிசை வீட்டில் வசிக்கிறார் (BDO கள ஆய்வுக்குட்பட்டது)' };
       return { status: 'fail', en: 'Existing pucca house owners are excluded', ta: 'கான்கிரீட் வீடு உள்ளவர்களுக்கு விலக்கு' };
     },
@@ -220,7 +220,7 @@ export const FOLLOW_UP_QUESTIONS = {
       { value: 'no', en: 'No (landless / tenant)', ta: 'இல்லை (குத்தகை / நிலமற்றவர்)' },
     ],
     evaluate: (answer) => {
-      if (!answer) return { status: 'missing', en: 'Confirm cultivable land ownership & Patta/Chitta records', ta: 'சாகுபடி நில உரிமை & பட்டா/சிட்டா ஆவணங்களை உறுதிப்படுத்தவும்' };
+      if (!hasFollowUpAnswer(answer)) return { status: 'missing', en: 'Confirm cultivable land ownership & Patta/Chitta records', ta: 'சாகுபடி நில உரிமை & பட்டா/சிட்டா ஆவணங்களை உறுதிப்படுத்தவும்' };
       if (answer === 'yes') return { status: 'pass', en: 'Family holds recorded cultivable agricultural land', ta: 'பதிவு செய்யப்பட்ட விவசாய நிலம் உள்ளது' };
       return { status: 'fail', en: 'PM-KISAN requires recorded cultivable land ownership', ta: 'PM-KISAN-க்கு சொந்த விவசாய நிலம் அவசியம்' };
     },
@@ -236,7 +236,7 @@ export const FOLLOW_UP_QUESTIONS = {
       { value: 'no', en: 'Yes, applies to family', ta: 'ஆம், குடும்பத்தில் உள்ளனர்' },
     ],
     evaluate: (answer) => {
-      if (!answer) return { status: 'missing', en: 'Confirm PM-KISAN higher-income/tax/govt exclusions', ta: 'PM-KISAN வருமான வரி / அரசு ஊழியர் விலக்குகளை உறுதிப்படுத்தவும்' };
+      if (!hasFollowUpAnswer(answer)) return { status: 'missing', en: 'Confirm PM-KISAN higher-income/tax/govt exclusions', ta: 'PM-KISAN வருமான வரி / அரசு ஊழியர் விலக்குகளை உறுதிப்படுத்தவும்' };
       if (answer === 'yes') return { status: 'pass', en: 'No PM-KISAN exclusion categories reported', ta: 'PM-KISAN விலக்குப் பிரிவுகள் எதுவும் இல்லை' };
       return { status: 'fail', en: 'Excluded under PM-KISAN higher economic status rules', ta: 'PM-KISAN பொருளாதார விலக்கு விதிகளின் கீழ் தகுதியற்றவர்' };
     },
@@ -252,7 +252,7 @@ export const FOLLOW_UP_QUESTIONS = {
       { value: 'no', en: 'No (crop farming / personal)', ta: 'இல்லை (பயிர் / தனிப்பட்ட தேவை)' },
     ],
     evaluate: (answer) => {
-      if (!answer) return { status: 'missing', en: 'Confirm eligible enterprise type & loan purpose', ta: 'தகுதியான தொழில் வகை & கடன் நோக்கத்தை உறுதிப்படுத்தவும்' };
+      if (!hasFollowUpAnswer(answer)) return { status: 'missing', en: 'Confirm eligible enterprise type & loan purpose', ta: 'தகுதியான தொழில் வகை & கடன் நோக்கத்தை உறுதிப்படுத்தவும்' };
       if (answer === 'yes') return { status: 'pass', en: 'Eligible enterprise sector (subject to lender assessment)', ta: 'தகுதியான தொழில் பிரிவு (வங்கி மதிப்பீட்டிற்குட்பட்டது)' };
       return { status: 'fail', en: 'MUDRA excludes personal & pure crop-farming loans', ta: 'முத்ரா தனிப்பட்ட / நேரடி பயிர் கடன்களுக்குப் பொருந்தாது' };
     },
@@ -269,7 +269,7 @@ export const FOLLOW_UP_QUESTIONS = {
       { value: 'tarun_plus_no', en: '₹10L–₹20L (no prior Tarun)', ta: '₹10L–₹20L (முந்தைய கடன் இல்லை)' },
     ],
     evaluate: (answer) => {
-      if (!answer) return { status: 'missing', en: 'Confirm target MUDRA category (Shishu/Kishore/Tarun/Tarun Plus)', ta: 'முத்ரா கடன் பிரிவை உறுதிப்படுத்தவும்' };
+      if (!hasFollowUpAnswer(answer)) return { status: 'missing', en: 'Confirm target MUDRA category (Shishu/Kishore/Tarun/Tarun Plus)', ta: 'முத்ரா கடன் பிரிவை உறுதிப்படுத்தவும்' };
       if (answer === 'standard') return { status: 'pass', en: 'Eligible for Shishu / Kishore / Tarun (up to ₹10L)', ta: 'சிசு / கிஷோர் / தருண் (₹10L வரை) பிரிவுக்குப் பொருந்தும்' };
       if (answer === 'tarun_plus_ok') return { status: 'pass', en: 'Eligible for Tarun Plus (₹10L–₹20L) pending bank check', ta: 'தருண் பிளஸ் (₹10L–₹20L) பிரிவுக்குப் பொருந்தும்' };
       return { status: 'fail', en: 'Tarun Plus requires a previously repaid Tarun loan (apply up to ₹10L instead)', ta: 'தருண் பிளஸுக்கு முந்தைய தருண் கடன் முடித்திருக்க வேண்டும்' };
@@ -286,7 +286,7 @@ export const FOLLOW_UP_QUESTIONS = {
       { value: 'no', en: 'No', ta: 'இல்லை' },
     ],
     evaluate: (answer) => {
-      if (!answer) return { status: 'missing', en: 'Confirm destitute / BPL status for Old Age Pension', ta: 'ஆதரவற்ற / BPL நிலையை உறுதிப்படுத்தவும்' };
+      if (!hasFollowUpAnswer(answer)) return { status: 'missing', en: 'Confirm destitute / BPL status for Old Age Pension', ta: 'ஆதரவற்ற / BPL நிலையை உறுதிப்படுத்தவும்' };
       if (answer === 'yes') return { status: 'pass', en: 'Meets destitute / BPL requirement (pending revenue verification)', ta: 'ஆதரவற்ற / BPL தகுதிக்குப் பொருந்துகிறது' };
       return { status: 'fail', en: 'OAP requires destitute / BPL status', ta: 'முதியோர் ஓய்வூதியத்திற்கு ஆதரவற்ற / BPL நிலை அவசியம்' };
     },
@@ -302,7 +302,7 @@ export const FOLLOW_UP_QUESTIONS = {
       { value: 'no', en: 'No', ta: 'இல்லை' },
     ],
     evaluate: (answer) => {
-      if (!answer) return { status: 'missing', en: 'Confirm valid UDID / disability percentage', ta: 'UDID அட்டை & மாற்றுத்திறன் சதவீதத்தை உறுதிப்படுத்தவும்' };
+      if (!hasFollowUpAnswer(answer)) return { status: 'missing', en: 'Confirm valid UDID / disability percentage', ta: 'UDID அட்டை & மாற்றுத்திறன் சதவீதத்தை உறுதிப்படுத்தவும்' };
       if (answer === 'yes') return { status: 'pass', en: 'Holds valid UDID card (tier confirmed by DDAWO)', ta: 'செல்லுபடியாகும் UDID அட்டை உள்ளது' };
       return { status: 'fail', en: 'Requires valid UDID / Disability ID card', ta: 'UDID / மாற்றுத்திறனாளி அடையாள அட்டை அவசியம்' };
     },
@@ -318,7 +318,7 @@ export const FOLLOW_UP_QUESTIONS = {
       { value: 'no', en: 'No', ta: 'இல்லை' },
     ],
     evaluate: (answer) => {
-      if (!answer) return { status: 'missing', en: 'Confirm SC / SCA / ST / SCC community', ta: 'SC / SCA / ST / SCC பிரிவை உறுதிப்படுத்தவும்' };
+      if (!hasFollowUpAnswer(answer)) return { status: 'missing', en: 'Confirm SC / SCA / ST / SCC community', ta: 'SC / SCA / ST / SCC பிரிவை உறுதிப்படுத்தவும்' };
       if (answer === 'yes') return { status: 'pass', en: 'Matches SC / SCA / ST / SCC scholarship category', ta: 'SC / SCA / ST / SCC பிரிவுடன் பொருந்துகிறது' };
       return { status: 'fail', en: 'Dedicated to SC / SCA / ST / SCC students', ta: 'SC / SCA / ST / SCC மாணவர்களுக்கு மட்டுமே' };
     },
@@ -334,7 +334,7 @@ export const FOLLOW_UP_QUESTIONS = {
       { value: 'no', en: 'No', ta: 'இல்லை' },
     ],
     evaluate: (answer) => {
-      if (!answer) return { status: 'missing', en: 'Confirm BC / MBC / DNC community', ta: 'BC / MBC / DNC பிரிவை உறுதிப்படுத்தவும்' };
+      if (!hasFollowUpAnswer(answer)) return { status: 'missing', en: 'Confirm BC / MBC / DNC community', ta: 'BC / MBC / DNC பிரிவை உறுதிப்படுத்தவும்' };
       if (answer === 'yes') return { status: 'pass', en: 'Matches BC / MBC / DNC scholarship category', ta: 'BC / MBC / DNC பிரிவுடன் பொருந்துகிறது' };
       return { status: 'fail', en: 'Dedicated to BC / MBC / DNC students', ta: 'BC / MBC / DNC மாணவர்களுக்கு மட்டுமே' };
     },
@@ -350,7 +350,7 @@ export const FOLLOW_UP_QUESTIONS = {
       { value: 'no', en: 'No / own pucca house', ta: 'இல்லை / வீடு உள்ளது' },
     ],
     evaluate: (answer) => {
-      if (!answer) return { status: 'missing', en: 'Confirm urban residency, income ≤₹9L & no pucca house', ta: 'நகர்ப்புற வசிப்பு & சொந்த வீடு இல்லை என்பதை உறுதிப்படுத்தவும்' };
+      if (!hasFollowUpAnswer(answer)) return { status: 'missing', en: 'Confirm urban residency, income ≤₹9L & no pucca house', ta: 'நகர்ப்புற வசிப்பு & சொந்த வீடு இல்லை என்பதை உறுதிப்படுத்தவும்' };
       if (answer === 'yes') return { status: 'pass', en: 'Meets PMAY-U 2.0 urban first-home criteria', ta: 'PMAY-U 2.0 நகர்ப்புறத் தகுதிக்குப் பொருந்துகிறது' };
       return { status: 'fail', en: 'Requires urban residence & no existing pucca house in India', ta: 'நகர்ப்புற வசிப்பு & கான்கிரீட் வீடு இல்லாத நிலை அவசியம்' };
     },
@@ -366,7 +366,7 @@ export const FOLLOW_UP_QUESTIONS = {
       { value: 'no', en: 'No', ta: 'இல்லை' },
     ],
     evaluate: (answer) => {
-      if (!answer) return { status: 'missing', en: 'Confirm if you need Patta / Chitta administrative service', ta: 'பட்டா / சிட்டா நிர்வாகச் சேவை தேவையா என்பதைத் தெரிவிக்கவும்' };
+      if (!hasFollowUpAnswer(answer)) return { status: 'missing', en: 'Confirm if you need Patta / Chitta administrative service', ta: 'பட்டா / சிட்டா நிர்வாகச் சேவை தேவையா என்பதைத் தெரிவிக்கவும்' };
       if (answer === 'yes') return { status: 'pass', en: 'Administrative land-record service (not a cash grant)', ta: 'நிர்வாக நில ஆவணச் சேவை (ரொக்கத் திட்டம் அல்ல)' };
       return { status: 'fail', en: 'Land-record administrative service not needed', ta: 'நில ஆவணச் சேவை தேவையில்லை' };
     },
@@ -382,7 +382,7 @@ export const FOLLOW_UP_QUESTIONS = {
       { value: 'no', en: 'No / 3rd+ birth', ta: 'இல்லை / 3+ பிறப்பு' },
     ],
     evaluate: (answer) => {
-      if (!answer) return { status: 'missing', en: 'Confirm 1st/2nd live birth & PICME registration', ta: '1/2 ஆவது பிறப்பு & PICME பதிவை உறுதிப்படுத்தவும்' };
+      if (!hasFollowUpAnswer(answer)) return { status: 'missing', en: 'Confirm 1st/2nd live birth & PICME registration', ta: '1/2 ஆவது பிறப்பு & PICME பதிவை உறுதிப்படுத்தவும்' };
       if (answer === 'yes') return { status: 'pass', en: 'Meets MRMBS birth-order & PICME requirement', ta: 'MRMBS பிறப்பு எண்ணிக்கை & PICME தகுதிக்குப் பொருந்துகிறது' };
       return { status: 'fail', en: 'MRMBS applies only to first two live births with PICME registration', ta: 'MRMBS முதல் இரண்டு உயிர் பிறப்புகளுக்கு மட்டுமே' };
     },
@@ -398,7 +398,7 @@ export const FOLLOW_UP_QUESTIONS = {
       { value: 'no', en: 'No / not sure', ta: 'இல்லை / தெரியாது' },
     ],
     evaluate: (answer) => {
-      if (!answer) return { status: 'missing', en: 'Confirm notified crop & seasonal cut-off date', ta: 'அறிவிக்கப்பட்ட பயிர் & கடைசித் தேதியை உறுதிப்படுத்தவும்' };
+      if (!hasFollowUpAnswer(answer)) return { status: 'missing', en: 'Confirm notified crop & seasonal cut-off date', ta: 'அறிவிக்கப்பட்ட பயிர் & கடைசித் தேதியை உறுதிப்படுத்தவும்' };
       if (answer === 'yes') return { status: 'pass', en: 'Grows notified crop eligible for PMFBY enrollment', ta: 'PMFBY காப்பீட்டுக்குத் தகுதியான அறிவிக்கப்பட்ட பயிர்' };
       return { status: 'fail', en: 'PMFBY covers only notified crops in notified seasonal areas', ta: 'அறிவிக்கப்பட்ட பயிர் / பகுதிகளுக்கு மட்டுமே PMFBY பொருந்தும்' };
     },
@@ -414,7 +414,7 @@ export const FOLLOW_UP_QUESTIONS = {
       { value: 'no', en: 'No (<5 yrs / lapsed)', ta: 'இல்லை (<5 ஆண்டு / புதுப்பிக்கவில்லை)' },
     ],
     evaluate: (answer) => {
-      if (!answer) return { status: 'missing', en: 'Confirm active Employment Exchange waiting period (5 yrs general / 1 yr PWD)', ta: 'வேலைவாய்ப்பு அலுவலகப் பதிவுக் காலத்தை உறுதிப்படுத்தவும்' };
+      if (!hasFollowUpAnswer(answer)) return { status: 'missing', en: 'Confirm active Employment Exchange waiting period (5 yrs general / 1 yr PWD)', ta: 'வேலைவாய்ப்பு அலுவலகப் பதிவுக் காலத்தை உறுதிப்படுத்தவும்' };
       if (answer === 'yes') return { status: 'pass', en: 'Meets Employment Exchange waiting period (verify income ≤₹72,000 for general)', ta: 'வேலைவாய்ப்பு அலுவலகப் பதிவுக் காலத்திற்குப் பொருந்துகிறது' };
       return { status: 'fail', en: 'Requires live Employment Exchange register (5 yrs general / 1 yr PWD)', ta: 'நடப்பு வேலைவாய்ப்புப் பதிவு அவசியம் (5 ஆ. பொது / 1 ஆ. மாற்றுத்திறனாளி)' };
     },
@@ -422,26 +422,97 @@ export const FOLLOW_UP_QUESTIONS = {
 };
 
 /**
+ * Builds a deterministic, plain-language EN/TA explanation summarizing
+ * matched conditions, failed mandatory conditions, and missing info.
+ */
+function buildSummaryExplanation({ eligibilityState, scheme, matchedCount, failed, missing }) {
+  const isConflict = scheme?.verification_status === 'conflicting_sources';
+
+  if (eligibilityState === 'appears_ineligible') {
+    const failedEn = failed.en.join('; ');
+    const failedTa = failed.ta.join('; ');
+    return {
+      en: matchedCount > 0
+        ? `Some criteria match, but this appears ineligible because: ${failedEn}.`
+        : `This appears ineligible based on the mandatory condition(s): ${failedEn}.`,
+      ta: matchedCount > 0
+        ? `சில விதிகள் பொருந்தினாலும், இந்தக் கட்டாயக் காரணம் காரணமாகத் தகுதியற்றதாகத் தெரிகிறது: ${failedTa}.`
+        : `இந்தக் கட்டாய விதி(கள்) பூர்த்தியாகாததால் தகுதியற்றதாகத் தெரிகிறது: ${failedTa}.`,
+    };
+  }
+
+  if (eligibilityState === 'more_info_required') {
+    if (isConflict && missing.en.length === 0) {
+      return {
+        en: 'Your details match the known baseline rules, but official published sources conflict. Confirm directly with the department before relying on eligibility.',
+        ta: 'உங்கள் விவரங்கள் அடிப்படை விதிகளுடன் பொருந்துகின்றன; ஆனால் அதிகாரப்பூர்வ ஆதாரங்களில் வேறுபாடு உள்ளது. துறையில் நேரடியாக உறுதிப்படுத்தவும்.',
+      };
+    }
+    const missingEn = missing.en.join('; ');
+    const missingTa = missing.ta.join('; ');
+    return {
+      en: matchedCount > 0
+        ? `Your available details match the known requirements. However, we still need to confirm: ${missingEn}.`
+        : `More information is needed before determining preliminary eligibility: ${missingEn}.`,
+      ta: matchedCount > 0
+        ? `தற்போதுள்ள விவரங்கள் தெரிந்த விதிகளுடன் பொருந்துகின்றன. இருப்பினும், இதை உறுதிப்படுத்த வேண்டும்: ${missingTa}.`
+        : `முதற்கட்ட தகுதியை அறியக் கூடுதல் தகவல் தேவை: ${missingTa}.`,
+    };
+  }
+
+  return {
+    en: 'All checked preliminary criteria match based on your answers. Final approval is determined by the relevant government department.',
+    ta: 'உங்கள் பதில்களின் அடிப்படையில் சரிபார்க்கப்பட்ட முதற்கட்ட விதிகள் அனைத்தும் பொருந்துகின்றன. இறுதி ஒப்புதலைச் சம்பந்தப்பட்ட அரசுத் துறையே வழங்கும்.',
+  };
+}
+
+function hasFollowUpAnswer(value) {
+  if (value === undefined || value === null) return false;
+  if (typeof value === 'string') return value.trim().length > 0;
+  if (typeof value === 'boolean') return true;
+  if (typeof value === 'number') return Number.isFinite(value);
+  return false;
+}
+
+/**
  * Evaluates a scheme using the 4-step profile + conditional follow-ups.
+ * Distinguishes pass / fail / missing strictly (missing is NEVER treated as pass or fail).
  * Never returns a definitive approval; returns one of 3 states:
  *   - "likely_eligible"
  *   - "more_info_required"
  *   - "appears_ineligible"
  */
-export function evaluateScheme(scheme, profile, followUps = {}) {
+export function evaluateScheme(scheme, profile = {}, followUps = {}) {
   const rules = scheme.eligibility_rules;
-  const age = Number(profile.age);
-  const gender = profile.gender;
-  const occupations = Array.isArray(profile.occupations) ? profile.occupations : [];
-  const income = profile.income;
+  const rawAge = profile?.age;
+  const isBlankString = typeof rawAge === 'string' && rawAge.trim() === '';
+  const ageProvided =
+    rawAge !== null &&
+    rawAge !== undefined &&
+    !isBlankString &&
+    typeof rawAge !== 'boolean' &&
+    Number.isFinite(Number(rawAge));
+  const age = ageProvided ? Number(rawAge) : NaN;
+  const gender = profile?.gender || '';
+  const occupations = Array.isArray(profile?.occupations) ? profile.occupations : [];
+  const income = profile?.income || '';
 
   const reasons = { en: [], ta: [] };
   const gaps = { en: [], ta: [] };
+  const missingReasons = { en: [], ta: [] };
   const pendingFollowUps = [];
 
-  // 1. Age check
-  const ageOk = age >= rules.min_age && age <= rules.max_age;
-  if (ageOk) {
+  let anyBaseFail = false;
+  let anyBaseMissing = false;
+
+  // 1. Age check (strict pass / fail / missing)
+  let ageStatus = 'missing';
+  if (!ageProvided) {
+    anyBaseMissing = true;
+    missingReasons.en.push('Provide your age');
+    missingReasons.ta.push('உங்கள் வயதை உள்ளிடவும்');
+  } else if (age >= rules.min_age && age <= rules.max_age) {
+    ageStatus = 'pass';
     if (rules.max_age >= 95) {
       reasons.en.push(`Age ${age} meets the ${rules.min_age}+ requirement`);
       reasons.ta.push(`உங்கள் வயது ${age} (${rules.min_age}+ தகுதிக்கு ஏற்ப)`);
@@ -450,6 +521,8 @@ export function evaluateScheme(scheme, profile, followUps = {}) {
       reasons.ta.push(`உங்கள் வயது ${age} (${rules.min_age}–${rules.max_age} வயதுக்குள்)`);
     }
   } else {
+    ageStatus = 'fail';
+    anyBaseFail = true;
     if (rules.max_age >= 95) {
       gaps.en.push(`Age ${rules.min_age}+`);
       gaps.ta.push(`வயது ${rules.min_age}+`);
@@ -459,9 +532,14 @@ export function evaluateScheme(scheme, profile, followUps = {}) {
     }
   }
 
-  // 2. Gender check
-  const genderOk = rules.genders.includes(gender);
-  if (genderOk) {
+  // 2. Gender check (strict pass / fail / missing)
+  let genderStatus = 'missing';
+  if (!gender) {
+    anyBaseMissing = true;
+    missingReasons.en.push('Select your gender');
+    missingReasons.ta.push('உங்கள் பாலினத்தைத் தேர்வு செய்யவும்');
+  } else if (rules.genders.includes(gender)) {
+    genderStatus = 'pass';
     if (rules.genders.length === 3) {
       reasons.en.push('Open to all genders');
       reasons.ta.push('அனைத்துப் பாலினத்தவருக்கும் பொருந்தும்');
@@ -472,16 +550,23 @@ export function evaluateScheme(scheme, profile, followUps = {}) {
       reasons.ta.push(`பிரிவு பொருந்துகிறது: ${labelTa}`);
     }
   } else {
+    genderStatus = 'fail';
+    anyBaseFail = true;
     const allowedEn = rules.genders.map((g) => GENDER_LABELS[g]?.en || g).join(' / ');
     const allowedTa = rules.genders.map((g) => GENDER_LABELS[g]?.ta || g).join(' / ');
     gaps.en.push(`For ${allowedEn}`);
     gaps.ta.push(`${allowedTa} மட்டும்`);
   }
 
-  // 3. Occupation / Status check
+  // 3. Occupation / Status check (strict pass / fail / missing)
+  let occStatus = 'missing';
   const matchedOccupations = occupations.filter((occ) => rules.occupations.includes(occ));
-  const occOk = rules.occupations.length === 8 || matchedOccupations.length > 0;
-  if (occOk) {
+  if (occupations.length === 0) {
+    anyBaseMissing = true;
+    missingReasons.en.push('Select your occupation or current status');
+    missingReasons.ta.push('உங்கள் தொழில் அல்லது தற்போதைய நிலையைத் தேர்வு செய்யவும்');
+  } else if (rules.occupations.length === 8 || matchedOccupations.length > 0) {
+    occStatus = 'pass';
     if (rules.occupations.length === 8) {
       reasons.en.push('Open to all occupations');
       reasons.ta.push('அனைத்துத் தொழில்களுக்கும் பொருந்தும்');
@@ -491,6 +576,8 @@ export function evaluateScheme(scheme, profile, followUps = {}) {
       reasons.ta.push(`உங்கள் ${OCCUPATION_LABELS[firstOcc]?.ta || firstOcc} நிலையுடன் பொருந்துகிறது`);
     }
   } else {
+    occStatus = 'fail';
+    anyBaseFail = true;
     const neededEn = rules.occupations
       .slice(0, 2)
       .map((o) => OCCUPATION_LABELS[o]?.en || o)
@@ -503,60 +590,68 @@ export function evaluateScheme(scheme, profile, followUps = {}) {
     gaps.ta.push(neededTa);
   }
 
-  // 4. Income check
-  const userIncomeRank = INCOME_ORDER[income] ?? 4;
-  const maxIncomeRank = INCOME_ORDER[rules.max_income_bracket] ?? 4;
-  const incomeOk = userIncomeRank <= maxIncomeRank;
-  if (incomeOk) {
-    const cap = INCOME_CAP_LABELS[rules.max_income_bracket];
-    reasons.en.push(
-      rules.max_income_bracket === 'above_5l'
-        ? 'No family income limit'
-        : `Fits ${cap.en}`,
-    );
-    reasons.ta.push(
-      rules.max_income_bracket === 'above_5l'
-        ? 'வருமான உச்சவரம்பு இல்லை'
-        : `${cap.ta} பொருந்துகிறது`,
-    );
+  // 4. Income check (strict pass / fail / missing — NEVER defaults empty/unknown to above_5l)
+  let incomeStatus = 'missing';
+  const incomeKnown = Boolean(income) && Object.prototype.hasOwnProperty.call(INCOME_ORDER, income);
+  if (!incomeKnown) {
+    anyBaseMissing = true;
+    missingReasons.en.push('Select your annual family income bracket');
+    missingReasons.ta.push('உங்கள் குடும்ப ஆண்டு வருமான வரம்பைத் தேர்வு செய்யவும்');
   } else {
-    const cap = INCOME_CAP_LABELS[rules.max_income_bracket];
-    gaps.en.push(cap.en);
-    gaps.ta.push(cap.ta);
+    const userIncomeRank = INCOME_ORDER[income];
+    const maxIncomeRank = INCOME_ORDER[rules.max_income_bracket] ?? 4;
+    if (userIncomeRank <= maxIncomeRank) {
+      incomeStatus = 'pass';
+      const cap = INCOME_CAP_LABELS[rules.max_income_bracket];
+      reasons.en.push(
+        rules.max_income_bracket === 'above_5l'
+          ? 'No family income limit'
+          : `Fits ${cap.en}`,
+      );
+      reasons.ta.push(
+        rules.max_income_bracket === 'above_5l'
+          ? 'வருமான உச்சவரம்பு இல்லை'
+          : `${cap.ta} பொருந்துகிறது`,
+      );
+    } else {
+      incomeStatus = 'fail';
+      anyBaseFail = true;
+      const cap = INCOME_CAP_LABELS[rules.max_income_bracket];
+      gaps.en.push(cap.en);
+      gaps.ta.push(cap.ta);
+    }
   }
 
-  const baseEligible = ageOk && genderOk && occOk && incomeOk;
-
-  // 5. Evaluate conditional follow-up checks ONLY when base 4 criteria pass
-  const missingReasons = { en: [], ta: [] };
+  // 5. Evaluate conditional follow-up checks consistently.
+  // A failed mandatory follow-up ALWAYS overrides passed conditions.
   let followUpFailed = false;
   const followUpIds = Array.isArray(rules.follow_up_ids) ? rules.follow_up_ids : [];
 
-  if (baseEligible && followUpIds.length > 0) {
-    for (const qId of followUpIds) {
-      const def = FOLLOW_UP_QUESTIONS[qId];
-      if (!def) continue;
-      const result = def.evaluate(followUps[qId]);
-      if (result.status === 'pass') {
-        reasons.en.push(result.en);
-        reasons.ta.push(result.ta);
-      } else if (result.status === 'fail') {
-        followUpFailed = true;
-        gaps.en.push(result.en);
-        gaps.ta.push(result.ta);
-      } else {
-        pendingFollowUps.push(qId);
-        missingReasons.en.push(result.en);
-        missingReasons.ta.push(result.ta);
-      }
+  for (const qId of followUpIds) {
+    const def = FOLLOW_UP_QUESTIONS[qId];
+    if (!def) continue;
+    const result = def.evaluate(followUps?.[qId]);
+    if (result.status === 'pass') {
+      reasons.en.push(result.en);
+      reasons.ta.push(result.ta);
+    } else if (result.status === 'fail') {
+      followUpFailed = true;
+      gaps.en.push(result.en);
+      gaps.ta.push(result.ta);
+    } else if (!anyBaseFail) {
+      // Only request missing follow-up answers when base mandatory rules haven't already failed
+      pendingFollowUps.push(qId);
+      missingReasons.en.push(result.en);
+      missingReasons.ta.push(result.ta);
     }
   }
 
   // Determine 3-state preliminary eligibility status
   let eligibilityState = 'appears_ineligible';
-  if (!baseEligible || followUpFailed) {
+  if (anyBaseFail || followUpFailed) {
     eligibilityState = 'appears_ineligible';
   } else if (
+    anyBaseMissing ||
     pendingFollowUps.length > 0 ||
     scheme.verification_status === 'conflicting_sources'
   ) {
@@ -564,6 +659,14 @@ export function evaluateScheme(scheme, profile, followUps = {}) {
   } else {
     eligibilityState = 'likely_eligible';
   }
+
+  const summaryExplanation = buildSummaryExplanation({
+    eligibilityState,
+    scheme,
+    matchedCount: reasons.en.length,
+    failed: gaps,
+    missing: missingReasons,
+  });
 
   return {
     scheme,
@@ -573,7 +676,13 @@ export function evaluateScheme(scheme, profile, followUps = {}) {
     gaps,
     missingReasons,
     pendingFollowUps,
-    matchScore: [ageOk, genderOk, occOk, incomeOk].filter(Boolean).length,
+    summaryExplanation,
+    conditions: {
+      matched: reasons,
+      failed: gaps,
+      missing: missingReasons,
+    },
+    matchScore: [ageStatus, genderStatus, occStatus, incomeStatus].filter((s) => s === 'pass').length,
   };
 }
 
@@ -585,7 +694,7 @@ export function matchSchemes(schemes, profile, followUps = {}) {
     .filter((i) => i.eligibilityState === 'appears_ineligible')
     .sort((a, b) => b.matchScore - a.matchScore);
 
-  // Collect deduplicated follow-up question IDs needed by schemes in "more_info_required"
+  // Deduplicated follow-up question IDs for schemes that are still eligible/pending
   const activeFollowUpIds = Array.from(
     new Set(
       evaluated
@@ -594,12 +703,30 @@ export function matchSchemes(schemes, profile, followUps = {}) {
     ),
   );
 
+  // Specifically track unanswered vs answered follow-up IDs for clarity
+  const pendingFollowUpIds = Array.from(
+    new Set(moreInfo.flatMap((i) => i.pendingFollowUps || [])),
+  ).filter((qId) => !hasFollowUpAnswer(followUps?.[qId]));
+  const relevantFollowUpIds = Array.from(
+    new Set([
+      ...activeFollowUpIds,
+      ...Object.keys(followUps || {}).filter((qId) =>
+        Object.prototype.hasOwnProperty.call(FOLLOW_UP_QUESTIONS, qId),
+      ),
+    ]),
+  );
+  const answeredFollowUpIds = relevantFollowUpIds.filter(
+    (qId) => hasFollowUpAnswer(followUps?.[qId]),
+  );
+
   return {
     likelyEligible,
     moreInfo,
     ineligible,
-    matched: likelyEligible, // backward-compatible alias
-    others: ineligible, // backward-compatible alias
+    matched: likelyEligible,
+    others: ineligible,
     activeFollowUpIds,
+    pendingFollowUpIds,
+    answeredFollowUpIds,
   };
 }

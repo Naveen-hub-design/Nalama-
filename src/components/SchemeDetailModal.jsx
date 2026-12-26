@@ -214,37 +214,49 @@ export default function SchemeDetailModal({
           )}
 
           {/* Preliminary Assessment Reasons */}
-          {(reasons[lang].length > 0 || missingReasons[lang].length > 0) && (
+          {(evaluation.summaryExplanation?.[lang] ||
+            reasons[lang].length > 0 ||
+            missingReasons[lang].length > 0) && (
             <section>
               <h3 className="mb-2 text-xs font-bold uppercase tracking-wide text-[#0F5C5C]">
                 {t.modal.whyYouQualifyTitle} · {t.states[eligibilityState]}
               </h3>
-              <ul className="space-y-1.5 rounded-2xl border border-teal-200 bg-teal-50/50 p-3.5">
-                {reasons[lang].map((reason, idx) => (
-                  <li
-                    key={`r-${idx}`}
-                    className="flex items-start gap-2 text-sm font-medium text-emerald-950"
-                  >
-                    <CheckCircle2
-                      className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600"
-                      aria-hidden="true"
-                    />
-                    <span>{reason}</span>
-                  </li>
-                ))}
-                {missingReasons[lang].map((msg, idx) => (
-                  <li
-                    key={`m-${idx}`}
-                    className="flex items-start gap-2 text-sm font-medium text-amber-950"
-                  >
-                    <AlertCircle
-                      className="mt-0.5 h-4 w-4 shrink-0 text-amber-600"
-                      aria-hidden="true"
-                    />
-                    <span>{msg}</span>
-                  </li>
-                ))}
-              </ul>
+              <div className="space-y-2 rounded-2xl border border-teal-200 bg-teal-50/50 p-3.5">
+                {evaluation.summaryExplanation?.[lang] && (
+                  <p className="text-xs font-semibold leading-relaxed text-[#0F5C5C]">
+                    {evaluation.summaryExplanation[lang]}
+                  </p>
+                )}
+                <ul className="space-y-1.5">
+                  {reasons[lang].map((reason, idx) => (
+                    <li
+                      key={`r-${idx}`}
+                      className="flex items-start gap-2 text-sm font-medium text-emerald-950"
+                    >
+                      <CheckCircle2
+                        className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600"
+                        aria-hidden="true"
+                      />
+                      <span>{reason}</span>
+                    </li>
+                  ))}
+                  {missingReasons[lang].map((msg, idx) => (
+                    <li
+                      key={`m-${idx}`}
+                      className="flex items-start gap-2 text-sm font-medium text-amber-950"
+                    >
+                      <AlertCircle
+                        className="mt-0.5 h-4 w-4 shrink-0 text-amber-600"
+                        aria-hidden="true"
+                      />
+                      <span>{msg}</span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="border-t border-teal-200/70 pt-2 text-[11px] font-medium text-gray-600">
+                  {t.results.preliminaryNotice}
+                </p>
+              </div>
             </section>
           )}
 

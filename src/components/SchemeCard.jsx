@@ -128,6 +128,14 @@ export default function SchemeCard({ evaluation, lang, t, onOpen, checkedCount }
         </div>
       )}
 
+      {/* Plain-language Summary Explanation */}
+      {evaluation.summaryExplanation?.[lang] && (
+        <p className="mt-2.5 text-xs leading-relaxed text-gray-700">
+          <strong className="text-gray-900">{t.results.explanationLabel}:</strong>{' '}
+          {evaluation.summaryExplanation[lang]}
+        </p>
+      )}
+
       {/* Explanations */}
       {isLikely && (
         <div className="mt-3">

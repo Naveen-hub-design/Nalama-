@@ -86,6 +86,8 @@ export const translations = {
       otherSchemesSubtitle: 'Why these did not match your current answers:',
       notMatchedPrefix: 'Gap:',
       profileSummary: 'Your profile',
+      explanationLabel: 'Eligibility Summary',
+      preliminaryNotice: 'Preliminary guidance only — final eligibility is determined by the relevant government department.',
     },
     modal: {
       benefitTitle: 'Scheme Benefit',
@@ -360,6 +362,8 @@ export const translations = {
       otherSchemesSubtitle: 'உங்கள் தற்போதைய பதில்களுக்குப் பொருந்தாத காரணங்கள்:',
       notMatchedPrefix: 'குறைபாடு:',
       profileSummary: 'உங்கள் சுயவிவரம்',
+      explanationLabel: 'தகுதி விளக்கம்',
+      preliminaryNotice: 'இது முதற்கட்ட வழிகாட்டுதல் மட்டுமே — இறுதித் தகுதியைச் சம்பந்தப்பட்ட அரசுத் துறையே முடிவு செய்யும்.',
     },
     modal: {
       benefitTitle: 'திட்டப் பலன்',
