@@ -31,11 +31,24 @@
     "eligibility_rules": {
       "min_age": 21,
       "max_age": 100,
-      "genders": ["female", "other"],
-      "occupations": ["homemaker", "rural_worker", "farmer", "self_employed", "unemployed", "salaried"],
+      "genders": [
+        "female",
+        "other"
+      ],
+      "occupations": [
+        "homemaker",
+        "rural_worker",
+        "farmer",
+        "self_employed",
+        "unemployed",
+        "salaried"
+      ],
       "max_income_bracket": "1l_to_2_5l",
       "requires_tn_certificate": true,
-      "follow_up_ids": ["tn_resident", "kmut_exclusions"]
+      "follow_up_ids": [
+        "tn_resident",
+        "kmut_exclusions"
+      ]
     },
     "eligibility_notes": {
       "en": "Must be a woman/transgender woman aged 21+, head of family on TN smart ration card, annual family income below ₹2.5 lakh, agricultural land ≤ 5 acres (wetland) or ≤ 10 acres (dryland), and household electricity usage < 3,600 units/year.",
@@ -109,6 +122,37 @@
     "portal_label": {
       "en": "KMUT Official Portal",
       "ta": "KMUT அதிகாரப்பூர்வ தளம்"
+    },
+    "verification_meta": {
+      "source_tier": "tier_2_state_dept",
+      "review_frequency": "semi_annual",
+      "next_review_at": "2027-06-25",
+      "verification_method": "manual_official_source_review",
+      "url_check": {
+        "source_url_status": "unchecked",
+        "evidence_url_status": "unchecked",
+        "last_checked_at": null
+      },
+      "field_verification": {
+        "benefit_amount": "verified",
+        "eligibility_rules": "verified",
+        "exclusions": "verified",
+        "required_documents": "verified",
+        "application_url": "verified"
+      },
+      "evidence_references": [
+        {
+          "label": "KMUT & TN Social Welfare Guidelines",
+          "url": "https://www.tnsocialwelfare.tn.gov.in",
+          "type": "official_portal",
+          "published_or_revised": null,
+          "accessed_on": "2026-12-25"
+        }
+      ],
+      "open_questions": [
+        "Upgrade bare root-domain URLs to deep-linked scheme guideline pages in Batch 2."
+      ],
+      "review_notes": "Core rules verified in M1 audit; household exclusion screening runs on government database."
     }
   },
   {
@@ -143,11 +187,18 @@
     "eligibility_rules": {
       "min_age": 17,
       "max_age": 26,
-      "genders": ["female"],
-      "occupations": ["student_college"],
+      "genders": [
+        "female"
+      ],
+      "occupations": [
+        "student_college"
+      ],
       "max_income_bracket": "above_5l",
       "requires_tn_certificate": false,
-      "follow_up_ids": ["school_history_6_12", "course_mode"]
+      "follow_up_ids": [
+        "school_history_6_12",
+        "course_mode"
+      ]
     },
     "eligibility_notes": {
       "en": "No family income limit or family-size cap. Must have studied Classes 6–12 in TN Govt or Govt-Aided (Tamil medium) schools and be enrolled in a regular first higher education course (UG, Diploma, ITI). Compatible with other scholarships.",
@@ -213,6 +264,37 @@
     "portal_label": {
       "en": "Penkalvi Official Portal",
       "ta": "பெண்கல்வி அதிகாரப்பூர்வ தளம்"
+    },
+    "verification_meta": {
+      "source_tier": "tier_2_state_dept",
+      "review_frequency": "annual",
+      "next_review_at": "2027-12-25",
+      "verification_method": "manual_official_source_review",
+      "url_check": {
+        "source_url_status": "unchecked",
+        "evidence_url_status": "unchecked",
+        "last_checked_at": null
+      },
+      "field_verification": {
+        "benefit_amount": "verified",
+        "eligibility_rules": "verified",
+        "exclusions": "verified",
+        "required_documents": "verified",
+        "application_url": "verified"
+      },
+      "evidence_references": [
+        {
+          "label": "Penkalvi / TN Social Welfare Guidelines",
+          "url": "https://www.tnsocialwelfare.tn.gov.in",
+          "type": "official_portal",
+          "published_or_revised": null,
+          "accessed_on": "2026-12-25"
+        }
+      ],
+      "open_questions": [
+        "Attach direct G.O. PDF reference for government-aided Tamil medium school expansion."
+      ],
+      "review_notes": "M1 audit confirmed Classes 6–12 Govt/Aided Tamil medium eligibility."
     }
   },
   {
@@ -247,11 +329,18 @@
     "eligibility_rules": {
       "min_age": 17,
       "max_age": 26,
-      "genders": ["male"],
-      "occupations": ["student_college"],
+      "genders": [
+        "male"
+      ],
+      "occupations": [
+        "student_college"
+      ],
       "max_income_bracket": "above_5l",
       "requires_tn_certificate": false,
-      "follow_up_ids": ["school_history_6_12", "course_mode"]
+      "follow_up_ids": [
+        "school_history_6_12",
+        "course_mode"
+      ]
     },
     "eligibility_notes": {
       "en": "No family income limit or family-size restriction. Must have studied Classes 6–12 continuously in TN Govt or Govt-Aided (Tamil medium) schools and enrolled in a recognized regular higher education course. Other scholarships remain permitted.",
@@ -317,6 +406,37 @@
     "portal_label": {
       "en": "TN Social Welfare Portal",
       "ta": "தமிழ்நாடு சமூக நலத் துறை தளம்"
+    },
+    "verification_meta": {
+      "source_tier": "tier_2_state_dept",
+      "review_frequency": "annual",
+      "next_review_at": "2027-12-25",
+      "verification_method": "manual_official_source_review",
+      "url_check": {
+        "source_url_status": "unchecked",
+        "evidence_url_status": "unchecked",
+        "last_checked_at": null
+      },
+      "field_verification": {
+        "benefit_amount": "verified",
+        "eligibility_rules": "verified",
+        "exclusions": "verified",
+        "required_documents": "verified",
+        "application_url": "verified"
+      },
+      "evidence_references": [
+        {
+          "label": "TN Social Welfare Dept. Tamil Pudhalvan Portal",
+          "url": "https://www.tnsocialwelfare.tn.gov.in",
+          "type": "official_portal",
+          "published_or_revised": null,
+          "accessed_on": "2026-12-25"
+        }
+      ],
+      "open_questions": [
+        "Replace root-domain source_url with dedicated scheme application page when confirmed."
+      ],
+      "review_notes": "M1 audit verified baseline guidelines."
     }
   },
   {
@@ -351,11 +471,21 @@
     "eligibility_rules": {
       "min_age": 15,
       "max_age": 35,
-      "genders": ["female", "male", "other"],
-      "occupations": ["student_school", "student_college", "unemployed"],
+      "genders": [
+        "female",
+        "male",
+        "other"
+      ],
+      "occupations": [
+        "student_school",
+        "student_college",
+        "unemployed"
+      ],
       "max_income_bracket": "above_5l",
       "requires_tn_certificate": false,
-      "follow_up_ids": ["tn_resident"]
+      "follow_up_ids": [
+        "tn_resident"
+      ]
     },
     "eligibility_notes": {
       "en": "Skill track: students in Classes 6–12 and state/aided/affiliated private colleges (Engineering, Arts & Science, Polytechnic, ITI). Competitive exam scholarship track: TN resident graduates clearing official screening/eligibility norms.",
@@ -414,6 +544,37 @@
     "portal_label": {
       "en": "Naan Mudhalvan Portal",
       "ta": "நான் முதல்வன் இணையதளம்"
+    },
+    "verification_meta": {
+      "source_tier": "tier_3_official_portal",
+      "review_frequency": "annual",
+      "next_review_at": "2027-12-25",
+      "verification_method": "manual_official_source_review",
+      "url_check": {
+        "source_url_status": "unchecked",
+        "evidence_url_status": "unchecked",
+        "last_checked_at": null
+      },
+      "field_verification": {
+        "benefit_amount": "verified",
+        "eligibility_rules": "verified",
+        "exclusions": "verified",
+        "required_documents": "verified",
+        "application_url": "verified"
+      },
+      "evidence_references": [
+        {
+          "label": "Naan Mudhalvan / TNSDC Portal",
+          "url": "https://www.naanmudhalvan.in",
+          "type": "official_portal",
+          "published_or_revised": null,
+          "accessed_on": "2026-12-25"
+        }
+      ],
+      "open_questions": [
+        "Confirm canonical domain between naanmudhalvan.tn.gov.in and naanmudhalvan.in in Batch 2 URL check."
+      ],
+      "review_notes": "M1 audit distinguishes free skill training from conditional exam support."
     }
   },
   {
@@ -448,11 +609,20 @@
     "eligibility_rules": {
       "min_age": 17,
       "max_age": 26,
-      "genders": ["female", "male", "other"],
-      "occupations": ["student_college"],
+      "genders": [
+        "female",
+        "male",
+        "other"
+      ],
+      "occupations": [
+        "student_college"
+      ],
       "max_income_bracket": "above_5l",
       "requires_tn_certificate": false,
-      "follow_up_ids": ["college_type", "year_of_study"]
+      "follow_up_ids": [
+        "college_type",
+        "year_of_study"
+      ]
     },
     "eligibility_notes": {
       "en": "Reported cohort: 1st & 2nd year UG/Diploma students in TN Govt & Govt-Aided colleges (Arts & Science, Engineering, Polytechnic, ITI, Medicine, Agri, Veterinary, Law), plus missed 3rd/4th year professional-course students. No unsupported income cap is applied.",
@@ -504,6 +674,37 @@
     "portal_label": {
       "en": "ELCOT Official Portal",
       "ta": "ELCOT அதிகாரப்பூர்வ தளம்"
+    },
+    "verification_meta": {
+      "source_tier": "tier_2_state_dept",
+      "review_frequency": "monthly",
+      "next_review_at": "2027-01-25",
+      "verification_method": "manual_official_source_review",
+      "url_check": {
+        "source_url_status": "unchecked",
+        "evidence_url_status": "unchecked",
+        "last_checked_at": null
+      },
+      "field_verification": {
+        "benefit_amount": "pending_verification",
+        "eligibility_rules": "pending_verification",
+        "exclusions": "pending_verification",
+        "required_documents": "pending_verification",
+        "application_url": "verified"
+      },
+      "evidence_references": [
+        {
+          "label": "ELCOT / TN Higher Education (1800 5999 000)",
+          "url": "https://www.tn.gov.in",
+          "type": "official_portal",
+          "published_or_revised": null,
+          "accessed_on": "2026-12-26"
+        }
+      ],
+      "open_questions": [
+        "Confirm final 2026–27 phase-wise distribution G.O. PDF and exact eligible year cohorts per stream."
+      ],
+      "review_notes": "Retained pending_verification until final 2026–27 G.O. PDF is linked."
     }
   },
   {
@@ -538,11 +739,27 @@
     "eligibility_rules": {
       "min_age": 18,
       "max_age": 100,
-      "genders": ["female", "male", "other"],
-      "occupations": ["student_school", "student_college", "homemaker", "farmer", "rural_worker", "self_employed", "salaried", "unemployed"],
+      "genders": [
+        "female",
+        "male",
+        "other"
+      ],
+      "occupations": [
+        "student_school",
+        "student_college",
+        "homemaker",
+        "farmer",
+        "rural_worker",
+        "self_employed",
+        "salaried",
+        "unemployed"
+      ],
       "max_income_bracket": "1l_to_2_5l",
       "requires_tn_certificate": true,
-      "follow_up_ids": ["tn_resident", "cmchis_income_confirm"]
+      "follow_up_ids": [
+        "tn_resident",
+        "cmchis_income_confirm"
+      ]
     },
     "eligibility_notes": {
       "en": "Conflicting published thresholds: G.O. (Ms) No. 560 (Dec 2021) set ₹1.20 lakh/year; later announcements raised the limit to ₹2.50 lakh/year (and earlier docs cite ₹72,000). Confirm your exact threshold at the district enrollment center or Arogyamithra desk.",
@@ -601,6 +818,37 @@
     "portal_label": {
       "en": "CMCHIS Official Portal",
       "ta": "CMCHIS அதிகாரப்பூர்வ தளம்"
+    },
+    "verification_meta": {
+      "source_tier": "tier_2_state_dept",
+      "review_frequency": "monthly",
+      "next_review_at": "2027-01-25",
+      "verification_method": "manual_official_source_review",
+      "url_check": {
+        "source_url_status": "unchecked",
+        "evidence_url_status": "unchecked",
+        "last_checked_at": null
+      },
+      "field_verification": {
+        "benefit_amount": "verified",
+        "eligibility_rules": "conflicting_sources",
+        "exclusions": "pending_verification",
+        "required_documents": "verified",
+        "application_url": "verified"
+      },
+      "evidence_references": [
+        {
+          "label": "CMCHIS Official Portal (G.O. Ms No. 560 legacy ₹1.20L vs ₹2.50L expansion)",
+          "url": "https://www.cmchistn.com",
+          "type": "official_portal",
+          "published_or_revised": null,
+          "accessed_on": "2026-12-26"
+        }
+      ],
+      "open_questions": [
+        "Retrieve exact amending G.O. number/PDF from cmchistn.com reconciling ₹1.20L vs ₹2.50L annual income cap."
+      ],
+      "review_notes": "Retained conflicting_sources safeguard; do not resolve without authoritative G.O. PDF."
     }
   },
   {
@@ -635,11 +883,23 @@
     "eligibility_rules": {
       "min_age": 18,
       "max_age": 60,
-      "genders": ["female", "other"],
-      "occupations": ["homemaker", "rural_worker", "self_employed", "unemployed", "farmer"],
+      "genders": [
+        "female",
+        "other"
+      ],
+      "occupations": [
+        "homemaker",
+        "rural_worker",
+        "self_employed",
+        "unemployed",
+        "farmer"
+      ],
       "max_income_bracket": "1l_to_2_5l",
       "requires_tn_certificate": true,
-      "follow_up_ids": ["rural_resident", "goat_land_livestock"]
+      "follow_up_ids": [
+        "rural_resident",
+        "goat_land_livestock"
+      ]
     },
     "eligibility_notes": {
       "en": "Permanent resident of implementing Village Panchayat, age 18–60, income ≤ ₹2.5 lakh/year, NO agricultural land (house plot allowed), NO major existing livestock. Priority: destitute widows, deserted women, transgender persons, PWDs. 30% SC/ST reservation (29% SC, 1% ST).",
@@ -709,6 +969,37 @@
     "portal_label": {
       "en": "TN Animal Husbandry Schemes Portal",
       "ta": "கால்நடை பராமரிப்புத் துறை தளம்"
+    },
+    "verification_meta": {
+      "source_tier": "tier_2_state_dept",
+      "review_frequency": "seasonal",
+      "next_review_at": "2027-06-25",
+      "verification_method": "manual_official_source_review",
+      "url_check": {
+        "source_url_status": "unchecked",
+        "evidence_url_status": "unchecked",
+        "last_checked_at": null
+      },
+      "field_verification": {
+        "benefit_amount": "verified",
+        "eligibility_rules": "verified",
+        "exclusions": "verified",
+        "required_documents": "verified",
+        "application_url": "verified"
+      },
+      "evidence_references": [
+        {
+          "label": "TN Animal Husbandry Dept. Schemes Portal",
+          "url": "https://tnahschemes.tn.gov.in",
+          "type": "official_portal",
+          "published_or_revised": null,
+          "accessed_on": "2026-12-25"
+        }
+      ],
+      "open_questions": [
+        "District-level enrollment windows vary; verify active notification status seasonally."
+      ],
+      "review_notes": "M1 audit verified baseline rules."
     }
   },
   {
@@ -743,11 +1034,25 @@
     "eligibility_rules": {
       "min_age": 18,
       "max_age": 100,
-      "genders": ["female", "male", "other"],
-      "occupations": ["homemaker", "farmer", "rural_worker", "self_employed", "unemployed", "salaried"],
+      "genders": [
+        "female",
+        "male",
+        "other"
+      ],
+      "occupations": [
+        "homemaker",
+        "farmer",
+        "rural_worker",
+        "self_employed",
+        "unemployed",
+        "salaried"
+      ],
       "max_income_bracket": "1l_to_2_5l",
       "requires_tn_certificate": true,
-      "follow_up_ids": ["rural_resident", "housing_condition_land"]
+      "follow_up_ids": [
+        "rural_resident",
+        "housing_condition_land"
+      ]
     },
     "eligibility_notes": {
       "en": "Must be a rural TN resident currently living in a kutcha hut / makeshift shelter with NO existing pucca concrete house. Priority for widows, women-headed households, transgender persons, sanitation workers, and released bonded labourers.",
@@ -815,6 +1120,37 @@
     "portal_label": {
       "en": "TN Rural Development Portal",
       "ta": "TN ஊரக வளர்ச்சித் துறை தளம்"
+    },
+    "verification_meta": {
+      "source_tier": "tier_2_state_dept",
+      "review_frequency": "monthly",
+      "next_review_at": "2027-01-25",
+      "verification_method": "manual_official_source_review",
+      "url_check": {
+        "source_url_status": "unchecked",
+        "evidence_url_status": "unchecked",
+        "last_checked_at": null
+      },
+      "field_verification": {
+        "benefit_amount": "pending_verification",
+        "eligibility_rules": "pending_verification",
+        "exclusions": "pending_verification",
+        "required_documents": "pending_verification",
+        "application_url": "verified"
+      },
+      "evidence_references": [
+        {
+          "label": "TNRD / TN Finance Dept. 2026–27 Revised Budget Framework",
+          "url": "https://www.tn.gov.in",
+          "type": "official_portal",
+          "published_or_revised": null,
+          "accessed_on": "2026-12-26"
+        }
+      ],
+      "open_questions": [
+        "Confirm direct G.O. PDF on tnrd.tn.gov.in separating Vetri Veedu Thittam from Kalaignarin Kanavu Illam."
+      ],
+      "review_notes": "Retained pending_verification; ignore lookalike unofficial domains."
     }
   },
   {
@@ -849,11 +1185,20 @@
     "eligibility_rules": {
       "min_age": 18,
       "max_age": 100,
-      "genders": ["female", "male", "other"],
-      "occupations": ["farmer"],
+      "genders": [
+        "female",
+        "male",
+        "other"
+      ],
+      "occupations": [
+        "farmer"
+      ],
       "max_income_bracket": "above_5l",
       "requires_tn_certificate": true,
-      "follow_up_ids": ["farmer_land_records", "pm_kisan_exclusions"]
+      "follow_up_ids": [
+        "farmer_land_records",
+        "pm_kisan_exclusions"
+      ]
     },
     "eligibility_notes": {
       "en": "Family (husband, wife, minor children) must own cultivable agricultural land in official state land records (Patta/Chitta/Adangal). Mandatory e-KYC (OTP / biometric / face-auth) and Aadhaar-seeded bank account required.",
@@ -920,6 +1265,35 @@
     "portal_label": {
       "en": "PM-KISAN Official Portal",
       "ta": "PM-KISAN அதிகாரப்பூர்வ தளம்"
+    },
+    "verification_meta": {
+      "source_tier": "tier_1_central",
+      "review_frequency": "semi_annual",
+      "next_review_at": "2027-06-25",
+      "verification_method": "manual_official_source_review",
+      "url_check": {
+        "source_url_status": "unchecked",
+        "evidence_url_status": "unchecked",
+        "last_checked_at": null
+      },
+      "field_verification": {
+        "benefit_amount": "verified",
+        "eligibility_rules": "verified",
+        "exclusions": "verified",
+        "required_documents": "verified",
+        "application_url": "verified"
+      },
+      "evidence_references": [
+        {
+          "label": "PM-KISAN Official Portal (e-KYC & Exclusions)",
+          "url": "https://pmkisan.gov.in",
+          "type": "official_portal",
+          "published_or_revised": null,
+          "accessed_on": "2026-12-25"
+        }
+      ],
+      "open_questions": [],
+      "review_notes": "M1 audit verified directly against pmkisan.gov.in."
     }
   },
   {
@@ -954,11 +1328,23 @@
     "eligibility_rules": {
       "min_age": 18,
       "max_age": 65,
-      "genders": ["female", "male", "other"],
-      "occupations": ["self_employed", "unemployed", "farmer", "rural_worker"],
+      "genders": [
+        "female",
+        "male",
+        "other"
+      ],
+      "occupations": [
+        "self_employed",
+        "unemployed",
+        "farmer",
+        "rural_worker"
+      ],
       "max_income_bracket": "above_5l",
       "requires_tn_certificate": false,
-      "follow_up_ids": ["business_purpose", "mudra_tarun_plus"]
+      "follow_up_ids": [
+        "business_purpose",
+        "mudra_tarun_plus"
+      ]
     },
     "eligibility_notes": {
       "en": "For manufacturing, trading, services, or allied agriculture enterprises. No collateral required (covered under CGFMU). Tarun Plus (₹10L–₹20L) is ONLY for entrepreneurs who availed & successfully repaid a previous Tarun loan. Interest rates are set by each bank/lender.",
@@ -1026,6 +1412,35 @@
     "portal_label": {
       "en": "JanSamarth MUDRA Portal",
       "ta": "ஜன்சமர்த் முத்ரா தளம்"
+    },
+    "verification_meta": {
+      "source_tier": "tier_1_central",
+      "review_frequency": "semi_annual",
+      "next_review_at": "2027-06-25",
+      "verification_method": "manual_official_source_review",
+      "url_check": {
+        "source_url_status": "unchecked",
+        "evidence_url_status": "unchecked",
+        "last_checked_at": null
+      },
+      "field_verification": {
+        "benefit_amount": "verified",
+        "eligibility_rules": "verified",
+        "exclusions": "verified",
+        "required_documents": "verified",
+        "application_url": "verified"
+      },
+      "evidence_references": [
+        {
+          "label": "DFS / JanSamarth PMMY Tarun Plus (effective 2024-10-24)",
+          "url": "https://financialservices.gov.in",
+          "type": "circular",
+          "published_or_revised": "2024-10-24",
+          "accessed_on": "2026-12-26"
+        }
+      ],
+      "open_questions": [],
+      "review_notes": "Tarun Plus ₹10L–₹20L confirmed effective 2024-10-24 via DFS / PIB."
     }
   },
   {
@@ -1060,11 +1475,25 @@
     "eligibility_rules": {
       "min_age": 60,
       "max_age": 120,
-      "genders": ["female", "male", "other"],
-      "occupations": ["homemaker", "farmer", "rural_worker", "self_employed", "unemployed", "salaried"],
+      "genders": [
+        "female",
+        "male",
+        "other"
+      ],
+      "occupations": [
+        "homemaker",
+        "farmer",
+        "rural_worker",
+        "self_employed",
+        "unemployed",
+        "salaried"
+      ],
       "max_income_bracket": "below_1l",
       "requires_tn_certificate": true,
-      "follow_up_ids": ["tn_resident", "senior_destitute_bpl"]
+      "follow_up_ids": [
+        "tn_resident",
+        "senior_destitute_bpl"
+      ]
     },
     "eligibility_notes": {
       "en": "Distinct tracks: (1) IGNOAPS — age 60–79 / 80+ BPL households (NSAP Central + TN State matching grant); (2) TN State OAP — destitute senior citizens aged 60+ with no regular independent income or adult support. Both currently reported at ₹1,200/mo in TN.",
@@ -1130,6 +1559,38 @@
     "portal_label": {
       "en": "TN e-Sevai Citizen Portal",
       "ta": "TN இ-சேவை குடிமக்கள் தளம்"
+    },
+    "verification_meta": {
+      "source_tier": "tier_2_state_dept",
+      "review_frequency": "monthly",
+      "next_review_at": "2027-01-26",
+      "verification_method": "manual_official_source_review",
+      "url_check": {
+        "source_url_status": "unchecked",
+        "evidence_url_status": "unchecked",
+        "last_checked_at": null
+      },
+      "field_verification": {
+        "benefit_amount": "pending_verification",
+        "eligibility_rules": "pending_verification",
+        "exclusions": "pending_verification",
+        "required_documents": "verified",
+        "application_url": "verified"
+      },
+      "evidence_references": [
+        {
+          "label": "TN e-Sevai / tn.gov.in (Aug 2023 ₹1,200 revision reported)",
+          "url": "https://www.tn.gov.in",
+          "type": "official_portal",
+          "published_or_revised": "2023-08-01",
+          "accessed_on": "2026-12-26"
+        }
+      ],
+      "open_questions": [
+        "Locate direct G.O. number/PDF for the August 2023 ₹1,200/month revision.",
+        "Confirm unified asset/income disqualification table distinguishing IGNOAPS vs TN State Destitute OAP."
+      ],
+      "review_notes": "Retained pending_verification per M6 official-evidence audit."
     }
   },
   {
@@ -1164,11 +1625,27 @@
     "eligibility_rules": {
       "min_age": 15,
       "max_age": 120,
-      "genders": ["female", "male", "other"],
-      "occupations": ["student_school", "student_college", "homemaker", "farmer", "rural_worker", "self_employed", "salaried", "unemployed"],
+      "genders": [
+        "female",
+        "male",
+        "other"
+      ],
+      "occupations": [
+        "student_school",
+        "student_college",
+        "homemaker",
+        "farmer",
+        "rural_worker",
+        "self_employed",
+        "salaried",
+        "unemployed"
+      ],
       "max_income_bracket": "above_5l",
       "requires_tn_certificate": false,
-      "follow_up_ids": ["tn_resident", "disability_udid"]
+      "follow_up_ids": [
+        "tn_resident",
+        "disability_udid"
+      ]
     },
     "eligibility_notes": {
       "en": "Distinct categories: (1) Intellectual Disability: 40%+; (2) Muscular Dystrophy: 40%+; (3) Severely Affected locomotor/physical disabilities (unable to be rehabilitated): 75%+; (4) Parkinson's Disease, Spinal Cord Injury, Multiple Sclerosis & Leprosy-affected: 40%+ under special provisions. Valid UDID / National ID required.",
@@ -1229,6 +1706,37 @@
     "portal_label": {
       "en": "TN Differently Abled Welfare Portal",
       "ta": "மாற்றுத்திறனாளிகள் நலத் துறை தளம்"
+    },
+    "verification_meta": {
+      "source_tier": "tier_2_state_dept",
+      "review_frequency": "semi_annual",
+      "next_review_at": "2027-06-26",
+      "verification_method": "manual_official_source_review",
+      "url_check": {
+        "source_url_status": "unchecked",
+        "evidence_url_status": "unchecked",
+        "last_checked_at": null
+      },
+      "field_verification": {
+        "benefit_amount": "verified",
+        "eligibility_rules": "verified",
+        "exclusions": "verified",
+        "required_documents": "verified",
+        "application_url": "verified"
+      },
+      "evidence_references": [
+        {
+          "label": "G.O. (Ms) No. 4, Welfare of Differently Abled Persons (DAP-2) Dept., dt. 15.03.2022",
+          "url": "https://scd.tn.gov.in",
+          "type": "government_order",
+          "published_or_revised": "2022-03-15",
+          "accessed_on": "2026-12-26"
+        }
+      ],
+      "open_questions": [
+        "Add deep-linked G.O. PDF URL when located on scd.tn.gov.in."
+      ],
+      "review_notes": "M6/M10 confirmed ₹2,000/month enhancement via G.O. (Ms) No. 4 (15.03.2022)."
     }
   },
   {
@@ -1263,11 +1771,20 @@
     "eligibility_rules": {
       "min_age": 15,
       "max_age": 35,
-      "genders": ["female", "male", "other"],
-      "occupations": ["student_college"],
+      "genders": [
+        "female",
+        "male",
+        "other"
+      ],
+      "occupations": [
+        "student_college"
+      ],
       "max_income_bracket": "1l_to_2_5l",
       "requires_tn_certificate": true,
-      "follow_up_ids": ["tn_resident", "sc_st_community"]
+      "follow_up_ids": [
+        "tn_resident",
+        "sc_st_community"
+      ]
     },
     "eligibility_notes": {
       "en": "Annual parental/family income ≤ ₹2.50 lakh uniformly for SC, SCA, ST, and SCC (TN State Special PMS covers SCC and eligible students missing central quotas). Fee reimbursement and maintenance stipend are computed separately.",
@@ -1333,6 +1850,38 @@
     "portal_label": {
       "en": "National Scholarship Portal",
       "ta": "தேசிய உதவித்தொகைத் தளம்"
+    },
+    "verification_meta": {
+      "source_tier": "tier_2_state_dept",
+      "review_frequency": "annual",
+      "next_review_at": "2027-12-26",
+      "verification_method": "manual_official_source_review",
+      "url_check": {
+        "source_url_status": "unchecked",
+        "evidence_url_status": "unchecked",
+        "last_checked_at": null
+      },
+      "field_verification": {
+        "benefit_amount": "pending_verification",
+        "eligibility_rules": "verified",
+        "exclusions": "verified",
+        "required_documents": "verified",
+        "application_url": "verified"
+      },
+      "evidence_references": [
+        {
+          "label": "Adi Dravidar & Tribal Welfare Dept. (tnadw.tn.gov.in)",
+          "url": "https://tnadw.tn.gov.in",
+          "type": "official_portal",
+          "published_or_revised": null,
+          "accessed_on": "2026-12-26"
+        }
+      ],
+      "open_questions": [
+        "Verify exact 2026–27 Group I–IV rupee maintenance allowance table (hosteller vs day scholar).",
+        "Consider updating source_url from NSP (scholarships.gov.in) to primary TNSSP/TNADW portal in Batch 2."
+      ],
+      "review_notes": "M6/M10 confirmed unified ₹2.50L ceiling and TN application route."
     }
   },
   {
@@ -1367,11 +1916,20 @@
     "eligibility_rules": {
       "min_age": 15,
       "max_age": 35,
-      "genders": ["female", "male", "other"],
-      "occupations": ["student_college"],
+      "genders": [
+        "female",
+        "male",
+        "other"
+      ],
+      "occupations": [
+        "student_college"
+      ],
       "max_income_bracket": "1l_to_2_5l",
       "requires_tn_certificate": true,
-      "follow_up_ids": ["tn_resident", "bc_mbc_dnc_community"]
+      "follow_up_ids": [
+        "tn_resident",
+        "bc_mbc_dnc_community"
+      ]
     },
     "eligibility_notes": {
       "en": "TN native belonging to BC, MBC, or DNC. Income limit: ₹2.50 lakh/yr for standard post-matric & premier central institute (IIT/IIM/NIT/Central Univ) scholarships. First-Graduate Tuition Fee Concession is a SEPARATE Higher Education (DTE/TNEA) scheme.",
@@ -1437,6 +1995,37 @@
     "portal_label": {
       "en": "TN BC/MBC/DNC Welfare Portal",
       "ta": "TN BC/MBC/DNC நலத் துறை தளம்"
+    },
+    "verification_meta": {
+      "source_tier": "tier_2_state_dept",
+      "review_frequency": "annual",
+      "next_review_at": "2027-12-26",
+      "verification_method": "manual_official_source_review",
+      "url_check": {
+        "source_url_status": "unchecked",
+        "evidence_url_status": "unchecked",
+        "last_checked_at": null
+      },
+      "field_verification": {
+        "benefit_amount": "verified",
+        "eligibility_rules": "verified",
+        "exclusions": "verified",
+        "required_documents": "verified",
+        "application_url": "verified"
+      },
+      "evidence_references": [
+        {
+          "label": "BC, MBC & Minorities Welfare Dept. (bcmbcmw.tn.gov.in)",
+          "url": "https://bcmbcmw.tn.gov.in",
+          "type": "official_portal",
+          "published_or_revised": null,
+          "accessed_on": "2026-12-26"
+        }
+      ],
+      "open_questions": [
+        "Verify exact sub-scheme income ceilings (₹2.00L historical vs ₹2.50L updated) per sub-scheme G.O."
+      ],
+      "review_notes": "Keeps ₹4,000/yr hostel allowance separate from ₹2,00,000/yr premier central institution scheme."
     }
   },
   {
@@ -1471,11 +2060,24 @@
     "eligibility_rules": {
       "min_age": 18,
       "max_age": 100,
-      "genders": ["female", "male", "other"],
-      "occupations": ["homemaker", "farmer", "rural_worker", "self_employed", "salaried", "unemployed"],
+      "genders": [
+        "female",
+        "male",
+        "other"
+      ],
+      "occupations": [
+        "homemaker",
+        "farmer",
+        "rural_worker",
+        "self_employed",
+        "salaried",
+        "unemployed"
+      ],
       "max_income_bracket": "above_5l",
       "requires_tn_certificate": false,
-      "follow_up_ids": ["pmay_urban_no_house"]
+      "follow_up_ids": [
+        "pmay_urban_no_house"
+      ]
     },
     "eligibility_notes": {
       "en": "Income bands: EWS ≤ ₹3L | LIG ₹3L–₹6L | MIG ₹6L–₹9L. Family must NOT own a pucca house anywhere in India and must NOT have received govt housing benefits in past 20 yrs. ISS max ₹1.80L depends on loan amount, tenure (up to 12 yrs), and lender sanction.",
@@ -1538,6 +2140,37 @@
     "portal_label": {
       "en": "PMAY-Urban 2.0 Official Portal",
       "ta": "PMAY-நகர்ப்புறம் 2.0 தளம்"
+    },
+    "verification_meta": {
+      "source_tier": "tier_1_central",
+      "review_frequency": "semi_annual",
+      "next_review_at": "2027-06-26",
+      "verification_method": "manual_official_source_review",
+      "url_check": {
+        "source_url_status": "unchecked",
+        "evidence_url_status": "unchecked",
+        "last_checked_at": null
+      },
+      "field_verification": {
+        "benefit_amount": "verified",
+        "eligibility_rules": "verified",
+        "exclusions": "verified",
+        "required_documents": "verified",
+        "application_url": "verified"
+      },
+      "evidence_references": [
+        {
+          "label": "MoHUA PMAY-U 2.0 (BLC/AHP/ISS guidelines; ISS loans on/after 2024-09-01)",
+          "url": "https://tnuhdb.org.in",
+          "type": "official_portal",
+          "published_or_revised": "2024-09-01",
+          "accessed_on": "2026-12-26"
+        }
+      ],
+      "open_questions": [
+        "Confirm project-specific Tamil Nadu / TNUHDB state-share top-up link on tnuhdb.org.in."
+      ],
+      "review_notes": "Confirmed EWS/LIG/MIG bands and ₹1.80L max ISS interest subsidy (not direct cash grant)."
     }
   },
   {
@@ -1572,11 +2205,26 @@
     "eligibility_rules": {
       "min_age": 18,
       "max_age": 120,
-      "genders": ["female", "male", "other"],
-      "occupations": ["student_school", "student_college", "homemaker", "farmer", "rural_worker", "self_employed", "salaried", "unemployed"],
+      "genders": [
+        "female",
+        "male",
+        "other"
+      ],
+      "occupations": [
+        "student_school",
+        "student_college",
+        "homemaker",
+        "farmer",
+        "rural_worker",
+        "self_employed",
+        "salaried",
+        "unemployed"
+      ],
       "max_income_bracket": "above_5l",
       "requires_tn_certificate": false,
-      "follow_up_ids": ["land_patta_need"]
+      "follow_up_ids": [
+        "land_patta_need"
+      ]
     },
     "eligibility_notes": {
       "en": "Open to any landowner, buyer, or legal heir needing official Tamil Nadu land records (view extracts free) or Patta transfer after sale, gift, partition, or inheritance.",
@@ -1642,6 +2290,35 @@
     "portal_label": {
       "en": "TN Land e-Services Portal",
       "ta": "TN நில இ-சேவை தளம்"
+    },
+    "verification_meta": {
+      "source_tier": "tier_2_state_dept",
+      "review_frequency": "annual",
+      "next_review_at": "2027-12-26",
+      "verification_method": "manual_official_source_review",
+      "url_check": {
+        "source_url_status": "unchecked",
+        "evidence_url_status": "unchecked",
+        "last_checked_at": null
+      },
+      "field_verification": {
+        "benefit_amount": "verified",
+        "eligibility_rules": "verified",
+        "exclusions": "verified",
+        "required_documents": "verified",
+        "application_url": "verified"
+      },
+      "evidence_references": [
+        {
+          "label": "TN Revenue & Survey e-Services Portal (eservices.tn.gov.in)",
+          "url": "https://eservices.tn.gov.in",
+          "type": "official_portal",
+          "published_or_revised": null,
+          "accessed_on": "2026-12-26"
+        }
+      ],
+      "open_questions": [],
+      "review_notes": "Stable administrative land-record service; NOT a cash benefit."
     }
   },
   {
@@ -1676,11 +2353,24 @@
     "eligibility_rules": {
       "min_age": 18,
       "max_age": 55,
-      "genders": ["female"],
-      "occupations": ["homemaker", "farmer", "rural_worker", "self_employed", "salaried", "unemployed", "student_college"],
+      "genders": [
+        "female"
+      ],
+      "occupations": [
+        "homemaker",
+        "farmer",
+        "rural_worker",
+        "self_employed",
+        "salaried",
+        "unemployed",
+        "student_college"
+      ],
       "max_income_bracket": "above_5l",
       "requires_tn_certificate": false,
-      "follow_up_ids": ["tn_resident", "is_pregnant_1st_2nd_birth"]
+      "follow_up_ids": [
+        "tn_resident",
+        "is_pregnant_1st_2nd_birth"
+      ]
     },
     "eligibility_notes": {
       "en": "Permanent TN resident, age 19+ prioritized (guidelines 18–55), first two live births ONLY, mandatory PICME pregnancy registration (RCH ID) before 12th week, and institutional delivery in a government or recognized facility.",
@@ -1746,13 +2436,44 @@
     "portal_label": {
       "en": "PICME 3.0 Official Portal",
       "ta": "PICME 3.0 அதிகாரப்பூர்வ தளம்"
+    },
+    "verification_meta": {
+      "source_tier": "tier_2_state_dept",
+      "review_frequency": "annual",
+      "next_review_at": "2027-12-26",
+      "verification_method": "manual_official_source_review",
+      "url_check": {
+        "source_url_status": "unchecked",
+        "evidence_url_status": "unchecked",
+        "last_checked_at": null
+      },
+      "field_verification": {
+        "benefit_amount": "verified",
+        "eligibility_rules": "verified",
+        "exclusions": "verified",
+        "required_documents": "verified",
+        "application_url": "verified"
+      },
+      "evidence_references": [
+        {
+          "label": "PICME 3.0 / DPH&PM (total ₹18,000 incl. PMMVY convergence)",
+          "url": "https://picme.tn.gov.in/",
+          "type": "official_portal",
+          "published_or_revised": null,
+          "accessed_on": "2026-12-26"
+        }
+      ],
+      "open_questions": [
+        "Confirm exact milestone-by-milestone cash installment grouping under latest state G.O."
+      ],
+      "review_notes": "M8/M10 confirmed ₹18,000 total (₹14,000 DBT cash + ₹4,000 nutrition kits)."
     }
   },
   {
     "id": "pmfby-crop-insurance",
     "level": "central",
     "category": "agriculture",
-    "benefit_type": "health_insurance",
+    "benefit_type": "crop_insurance",
     "operational_status": "active",
     "applicable_year": "2026–27",
     "verification_status": "verified",
@@ -1780,11 +2501,19 @@
     "eligibility_rules": {
       "min_age": 18,
       "max_age": 100,
-      "genders": ["female", "male", "other"],
-      "occupations": ["farmer"],
+      "genders": [
+        "female",
+        "male",
+        "other"
+      ],
+      "occupations": [
+        "farmer"
+      ],
       "max_income_bracket": "above_5l",
       "requires_tn_certificate": true,
-      "follow_up_ids": ["pmfby_notified_crop"]
+      "follow_up_ids": [
+        "pmfby_notified_crop"
+      ]
     },
     "eligibility_notes": {
       "en": "Open to loanee and non-loanee farmers (including eligible tenant/sharecropper farmers with valid tenancy proof) growing notified crops in notified Tamil Nadu areas within seasonal cut-off dates.",
@@ -1843,6 +2572,37 @@
     "portal_label": {
       "en": "PMFBY Official Portal",
       "ta": "PMFBY அதிகாரப்பூர்வ தளம்"
+    },
+    "verification_meta": {
+      "source_tier": "tier_1_central",
+      "review_frequency": "seasonal",
+      "next_review_at": "2027-06-26",
+      "verification_method": "manual_official_source_review",
+      "url_check": {
+        "source_url_status": "unchecked",
+        "evidence_url_status": "unchecked",
+        "last_checked_at": null
+      },
+      "field_verification": {
+        "benefit_amount": "verified",
+        "eligibility_rules": "verified",
+        "exclusions": "verified",
+        "required_documents": "verified",
+        "application_url": "verified"
+      },
+      "evidence_references": [
+        {
+          "label": "PMFBY Official Portal (2% Kharif / 1.5% Rabi / 5% Commercial)",
+          "url": "https://pmfby.gov.in",
+          "type": "official_portal",
+          "published_or_revised": null,
+          "accessed_on": "2026-12-26"
+        }
+      ],
+      "open_questions": [
+        "Check district-wise notified crop lists and enrollment cut-off dates before each Kharif and Rabi cycle."
+      ],
+      "review_notes": "M10 Batch 1 corrected benefit_type from health_insurance to crop_insurance."
     }
   },
   {
@@ -1877,11 +2637,20 @@
     "eligibility_rules": {
       "min_age": 18,
       "max_age": 60,
-      "genders": ["female", "male", "other"],
-      "occupations": ["unemployed"],
+      "genders": [
+        "female",
+        "male",
+        "other"
+      ],
+      "occupations": [
+        "unemployed"
+      ],
       "max_income_bracket": "below_1l",
       "requires_tn_certificate": true,
-      "follow_up_ids": ["tn_resident", "employment_exchange_5yr"]
+      "follow_up_ids": [
+        "tn_resident",
+        "employment_exchange_5yr"
+      ]
     },
     "eligibility_notes": {
       "en": "General: live Employment Exchange registration active ≥ 5 years, age ≤ 40 (SC/ST ≤ 45), family income ≤ ₹72,000/year, NOT a full-time student. Differently Abled: live register ≥ 1 year with NO age or income cap (confirm directly at Employment Office).",
@@ -1949,6 +2718,37 @@
     "portal_label": {
       "en": "TN Employment Portal",
       "ta": "TN வேலைவாய்ப்புத் துறை தளம்"
+    },
+    "verification_meta": {
+      "source_tier": "tier_2_state_dept",
+      "review_frequency": "semi_annual",
+      "next_review_at": "2027-06-26",
+      "verification_method": "manual_official_source_review",
+      "url_check": {
+        "source_url_status": "unchecked",
+        "evidence_url_status": "unchecked",
+        "last_checked_at": null
+      },
+      "field_verification": {
+        "benefit_amount": "verified",
+        "eligibility_rules": "verified",
+        "exclusions": "verified",
+        "required_documents": "verified",
+        "application_url": "verified"
+      },
+      "evidence_references": [
+        {
+          "label": "Dept. of Employment & Training (tnvelaivaaippu.gov.in)",
+          "url": "https://www.tnvelaivaaippu.gov.in",
+          "type": "official_portal",
+          "published_or_revised": null,
+          "accessed_on": "2026-12-26"
+        }
+      ],
+      "open_questions": [
+        "Verify directly on tnvelaivaaippu.gov.in whether max age 45 applies to BC/MBC in addition to SC/ST (flagged in M10 Phase B UMANG check)."
+      ],
+      "review_notes": "Confirmed slabs (₹200/300/400/600), 5-yr register, and ₹72,000/yr income cap."
     }
   }
 ]
