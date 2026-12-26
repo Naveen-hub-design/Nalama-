@@ -371,6 +371,54 @@ export const FOLLOW_UP_QUESTIONS = {
       return { status: 'fail', en: 'Land-record administrative service not needed', ta: 'நில ஆவணச் சேவை தேவையில்லை' };
     },
   },
+  is_pregnant_1st_2nd_birth: {
+    id: 'is_pregnant_1st_2nd_birth',
+    label: {
+      en: 'For MRMBS: Is this a 1st or 2nd pregnancy registered (or to be registered) on PICME?',
+      ta: 'MRMBS: இது 1 அல்லது 2 ஆவது கர்ப்பமா மற்றும் PICME-இல் பதிவு செய்யப்பட்டுள்ளதா / செய்ய உள்ளீர்களா?',
+    },
+    options: [
+      { value: 'yes', en: 'Yes (1st/2nd + PICME)', ta: 'ஆம் (1/2 + PICME)' },
+      { value: 'no', en: 'No / 3rd+ birth', ta: 'இல்லை / 3+ பிறப்பு' },
+    ],
+    evaluate: (answer) => {
+      if (!answer) return { status: 'missing', en: 'Confirm 1st/2nd live birth & PICME registration', ta: '1/2 ஆவது பிறப்பு & PICME பதிவை உறுதிப்படுத்தவும்' };
+      if (answer === 'yes') return { status: 'pass', en: 'Meets MRMBS birth-order & PICME requirement', ta: 'MRMBS பிறப்பு எண்ணிக்கை & PICME தகுதிக்குப் பொருந்துகிறது' };
+      return { status: 'fail', en: 'MRMBS applies only to first two live births with PICME registration', ta: 'MRMBS முதல் இரண்டு உயிர் பிறப்புகளுக்கு மட்டுமே' };
+    },
+  },
+  pmfby_notified_crop: {
+    id: 'pmfby_notified_crop',
+    label: {
+      en: 'For PMFBY: Are you growing a notified crop in a notified TN area (loanee or non-loanee)?',
+      ta: 'PMFBY: அறிவிக்கப்பட்ட தமிழ்நாடு பகுதியில் அறிவிக்கப்பட்ட பயிர் சாகுபடி செய்கிறீர்களா?',
+    },
+    options: [
+      { value: 'yes', en: 'Yes (notified crop)', ta: 'ஆம் (அறிவிக்கப்பட்ட பயிர்)' },
+      { value: 'no', en: 'No / not sure', ta: 'இல்லை / தெரியாது' },
+    ],
+    evaluate: (answer) => {
+      if (!answer) return { status: 'missing', en: 'Confirm notified crop & seasonal cut-off date', ta: 'அறிவிக்கப்பட்ட பயிர் & கடைசித் தேதியை உறுதிப்படுத்தவும்' };
+      if (answer === 'yes') return { status: 'pass', en: 'Grows notified crop eligible for PMFBY enrollment', ta: 'PMFBY காப்பீட்டுக்குத் தகுதியான அறிவிக்கப்பட்ட பயிர்' };
+      return { status: 'fail', en: 'PMFBY covers only notified crops in notified seasonal areas', ta: 'அறிவிக்கப்பட்ட பயிர் / பகுதிகளுக்கு மட்டுமே PMFBY பொருந்தும்' };
+    },
+  },
+  employment_exchange_5yr: {
+    id: 'employment_exchange_5yr',
+    label: {
+      en: 'Is your TN Employment Exchange live registration active ≥5 years (≥1 year if differently abled)?',
+      ta: 'TN வேலைவாய்ப்பு அலுவலகப் பதிவு ≥5 ஆண்டுகளாக (மாற்றுத்திறனாளி ≥1 ஆண்டு) புதுப்பிக்கப்பட்டு உள்ளதா?',
+    },
+    options: [
+      { value: 'yes', en: 'Yes (active live register)', ta: 'ஆம் (நடப்பு பதிவு உள்ளது)' },
+      { value: 'no', en: 'No (<5 yrs / lapsed)', ta: 'இல்லை (<5 ஆண்டு / புதுப்பிக்கவில்லை)' },
+    ],
+    evaluate: (answer) => {
+      if (!answer) return { status: 'missing', en: 'Confirm active Employment Exchange waiting period (5 yrs general / 1 yr PWD)', ta: 'வேலைவாய்ப்பு அலுவலகப் பதிவுக் காலத்தை உறுதிப்படுத்தவும்' };
+      if (answer === 'yes') return { status: 'pass', en: 'Meets Employment Exchange waiting period (verify income ≤₹72,000 for general)', ta: 'வேலைவாய்ப்பு அலுவலகப் பதிவுக் காலத்திற்குப் பொருந்துகிறது' };
+      return { status: 'fail', en: 'Requires live Employment Exchange register (5 yrs general / 1 yr PWD)', ta: 'நடப்பு வேலைவாய்ப்புப் பதிவு அவசியம் (5 ஆ. பொது / 1 ஆ. மாற்றுத்திறனாளி)' };
+    },
+  },
 };
 
 /**

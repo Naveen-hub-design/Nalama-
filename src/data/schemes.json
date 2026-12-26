@@ -1643,5 +1643,312 @@
       "en": "TN Land e-Services Portal",
       "ta": "TN நில இ-சேவை தளம்"
     }
+  },
+  {
+    "id": "tn-mrmbs-maternity-benefit",
+    "level": "state",
+    "category": "maternity_child",
+    "benefit_type": "direct_financial",
+    "operational_status": "active",
+    "applicable_year": "2026–27",
+    "verification_status": "verified",
+    "last_verified": "2026-12-26",
+    "official_name": {
+      "en": "Dr. Muthulakshmi Reddy Maternity Benefit Scheme (MRMBS)",
+      "ta": "டாக்டர் முத்துலட்சுமி ரெட்டி மகப்பேறு நிதி உதவித் திட்டம் (MRMBS)"
+    },
+    "name": {
+      "en": "Dr. Muthulakshmi Reddy Maternity Benefit",
+      "ta": "முத்துலட்சுமி ரெட்டி மகப்பேறு நிதி உதவி"
+    },
+    "department": {
+      "en": "Department of Public Health & Preventive Medicine (NHM), Govt. of Tamil Nadu",
+      "ta": "பொது சுகாதாரம் மற்றும் நோய்த்தடுப்பு மருந்துத் துறை, தமிழ்நாடு அரசு"
+    },
+    "benefit": {
+      "en": "Up to ₹18,000 total (₹14,000 DBT cash + ₹4,000 nutrition kits across pregnancy & post-delivery milestones; converged with PMMVY)",
+      "ta": "மொத்தம் ₹18,000 வரை (₹14,000 நேரடி வங்கி வரவு + ₹4,000 ஊட்டச்சத்துப் பெட்டகம்; PMMVY ஒருங்கிணைப்புடன்)"
+    },
+    "summary": {
+      "en": "Maternal health and wage-loss support for pregnant and lactating women in Tamil Nadu registered on the PICME portal.",
+      "ta": "PICME தளத்தில் பதிவு செய்த தமிழ்நாடு கர்ப்பிணி மற்றும் பாலூட்டும் தாய்மார்களுக்கான நிதி மற்றும் ஊட்டச்சத்து உதவி."
+    },
+    "eligibility_rules": {
+      "min_age": 18,
+      "max_age": 55,
+      "genders": ["female"],
+      "occupations": ["homemaker", "farmer", "rural_worker", "self_employed", "salaried", "unemployed", "student_college"],
+      "max_income_bracket": "above_5l",
+      "requires_tn_certificate": false,
+      "follow_up_ids": ["tn_resident", "is_pregnant_1st_2nd_birth"]
+    },
+    "eligibility_notes": {
+      "en": "Permanent TN resident, age 19+ prioritized (guidelines 18–55), first two live births ONLY, mandatory PICME pregnancy registration (RCH ID) before 12th week, and institutional delivery in a government or recognized facility.",
+      "ta": "தமிழ்நாடு நிரந்தர வசிப்பாளர், முதல் இரண்டு உயிர் பிறப்புகளுக்கு மட்டுமே, 12 வாரங்களுக்குள் PICME (RCH ID) பதிவு மற்றும் அரசு / அங்கீகரிக்கப்பட்ட மருத்துவமனையில் பிரசவம் கட்டாயம்."
+    },
+    "exclusions": {
+      "en": [
+        "Third or subsequent live births are excluded",
+        "Pregnancies without PICME / RCH ID registration or eligible institutional delivery"
+      ],
+      "ta": [
+        "மூன்றாவது அல்லது அதற்கு மேற்பட்ட பிரசவங்களுக்குப் பொருந்தாது",
+        "PICME / RCH ID பதிவு அல்லது அங்கீகரிக்கப்பட்ட மருத்துவமனை பிரசவம் இல்லாதவர்கள்"
+      ]
+    },
+    "application_process": {
+      "en": "Register pregnancy on PICME 3.0 (picme3.tn.gov.in) or via your local Village/Urban Health Nurse (VHN/UHN) or e-Sevai center to obtain your 12-digit RCH ID, then apply for MRMBS.",
+      "ta": "PICME 3.0 (picme3.tn.gov.in), கிராம/நகர்ப்புற சுகாதார செவிலியர் (VHN/UHN) அல்லது இ-சேவை மையம் மூலம் 12 இலக்க RCH ID பெற்று MRMBS-க்கு விண்ணப்பிக்கவும்."
+    },
+    "verification_note": {
+      "en": "Verified against PICME 3.0 (picme3.tn.gov.in) and picme.tn.gov.in guidelines (total ₹18,000 incl. PMMVY convergence). Exact installment grouping may follow latest state G.O.",
+      "ta": "PICME 3.0 (picme3.tn.gov.in) வழிகாட்டுதல்களுடன் சரிபார்க்கப்பட்டது (மொத்தம் ₹18,000). தவணைப் பிரிப்பு நடப்பு அரசாணையைப் பின்பற்றும்."
+    },
+    "required_documents": [
+      {
+        "id": "picme_rch",
+        "needs_can": false,
+        "requirement_type": "mandatory",
+        "en": "PICME Registration Number / 12-digit RCH ID",
+        "ta": "PICME பதிவு எண் / 12 இலக்க RCH ID"
+      },
+      {
+        "id": "mcp_card",
+        "needs_can": false,
+        "requirement_type": "mandatory",
+        "en": "Mother-Child Protection (MCP) Card",
+        "ta": "தாய்-சேய் நல அட்டை (MCP கார்டு)"
+      },
+      {
+        "id": "aadhaar",
+        "needs_can": false,
+        "requirement_type": "mandatory",
+        "en": "Aadhaar Card of mother & husband (do not enter in Nalam AI)",
+        "ta": "தாய் மற்றும் கணவரின் ஆதார் அட்டை"
+      },
+      {
+        "id": "bank_passbook",
+        "needs_can": false,
+        "requirement_type": "mandatory",
+        "en": "Aadhaar-seeded Bank Account Passbook (for DBT)",
+        "ta": "ஆதார் இணைக்கப்பட்ட வங்கி கணக்கு புத்தகம்"
+      },
+      {
+        "id": "ration_card",
+        "needs_can": false,
+        "requirement_type": "conditional",
+        "en": "Smart Ration Card / Address Proof",
+        "ta": "ஸ்மார்ட் குடும்ப அட்டை / முகவரி சான்று"
+      }
+    ],
+    "source_url": "https://picme3.tn.gov.in/",
+    "evidence_url": "https://picme.tn.gov.in/",
+    "portal_label": {
+      "en": "PICME 3.0 Official Portal",
+      "ta": "PICME 3.0 அதிகாரப்பூர்வ தளம்"
+    }
+  },
+  {
+    "id": "pmfby-crop-insurance",
+    "level": "central",
+    "category": "agriculture",
+    "benefit_type": "health_insurance",
+    "operational_status": "active",
+    "applicable_year": "2026–27",
+    "verification_status": "verified",
+    "last_verified": "2026-12-26",
+    "official_name": {
+      "en": "Pradhan Mantri Fasal Bima Yojana (PMFBY)",
+      "ta": "பிரதமர் பயிர்க் காப்பீட்டுத் திட்டம் (PMFBY)"
+    },
+    "name": {
+      "en": "PMFBY Crop Insurance",
+      "ta": "PMFBY பயிர்க் காப்பீடு"
+    },
+    "department": {
+      "en": "Ministry of Agriculture & Farmers Welfare, GoI / TN Agriculture Dept.",
+      "ta": "வேளாண்மை மற்றும் விவசாயிகள் நல அமைச்சகம், இந்திய அரசு / TN வேளாண் துறை"
+    },
+    "benefit": {
+      "en": "Crop-loss insurance against natural calamities, pests & diseases (NOT a cash grant). Subsidized farmer premium: Kharif 2%, Rabi 1.5%, Commercial/Horticultural 5%",
+      "ta": "இயற்கை பேரிடர் மற்றும் பூச்சி தாக்குதல் பயிர் இழப்புக் காப்பீடு (இலவச பண உதவி அல்ல). விவசாயி பிரிமியம்: காரீப் 2%, ரபி 1.5%, வணிகப் பயிர் 5%"
+    },
+    "summary": {
+      "en": "Central-state crop insurance protecting Tamil Nadu loanee and non-loanee farmers growing notified crops in notified areas.",
+      "ta": "அறிவிக்கப்பட்ட பகுதிகளில் அறிவிக்கப்பட்ட பயிர்களை சாகுபடி செய்யும் தமிழ்நாடு விவசாயிகளுக்கான பயிர்க் காப்பீட்டுத் திட்டம்."
+    },
+    "eligibility_rules": {
+      "min_age": 18,
+      "max_age": 100,
+      "genders": ["female", "male", "other"],
+      "occupations": ["farmer"],
+      "max_income_bracket": "above_5l",
+      "requires_tn_certificate": true,
+      "follow_up_ids": ["pmfby_notified_crop"]
+    },
+    "eligibility_notes": {
+      "en": "Open to loanee and non-loanee farmers (including eligible tenant/sharecropper farmers with valid tenancy proof) growing notified crops in notified Tamil Nadu areas within seasonal cut-off dates.",
+      "ta": "கடன் பெற்ற மற்றும் கடன் பெறாத விவசாயிகள் (செல்லுபடியாகும் குத்தகைச் சான்று கொண்ட குத்தகைதாரர்கள் உட்பட) அறிவிக்கப்பட்ட பயிர்/பகுதிகளில் காலக்கெடுவுக்குள் பதிவு செய்யலாம்."
+    },
+    "exclusions": {
+      "en": [
+        "Non-notified crops or areas outside seasonal TN notifications",
+        "Crop-insurance claim payouts require verified loss; NOT an automatic grant"
+      ],
+      "ta": [
+        "அறிவிக்கப்படாத பயிர்கள் அல்லது பகுதிகள்",
+        "காப்பீட்டுத் தொகை இழப்புச் சரிபார்ப்பிற்குப் பின் மட்டுமே — தானியங்கி பண உதவி அல்ல"
+      ]
+    },
+    "application_process": {
+      "en": "Enroll online at pmfby.gov.in, via your KCC bank branch, CSC center, or local Assistant Agriculture Officer before the seasonal deadline.",
+      "ta": "பருவகாலக் கெடுவுக்குள் pmfby.gov.in தளம், KCC வங்கி கிளை, CSC மையம் அல்லது வேளாண்மை அலுவலர் வழியாகப் பதிவு செய்யவும்."
+    },
+    "verification_note": {
+      "en": "Verified directly against official pmfby.gov.in premium caps (2% Kharif / 1.5% Rabi / 5% Commercial). Seasonal enrollment cut-off dates vary by district/crop.",
+      "ta": "அதிகாரப்பூர்வ pmfby.gov.in பிரிமியம் வரம்புகளுடன் சரிபார்க்கப்பட்டது. கடைசித் தேதி மாவட்டம் / பயிர் வாரியாக மாறுபடும்."
+    },
+    "required_documents": [
+      {
+        "id": "land_records",
+        "needs_can": true,
+        "requirement_type": "mandatory",
+        "en": "Patta / Chitta / Adangal showing sown crop (via TN e-Sevai / CAN)",
+        "ta": "சாகுபடி பயிர் காட்டும் பட்டா / சிட்டா / அடங்கல் (TN இ-சேவை / CAN)"
+      },
+      {
+        "id": "aadhaar",
+        "needs_can": false,
+        "requirement_type": "mandatory",
+        "en": "Aadhaar Card (for identity check)",
+        "ta": "ஆதார் அட்டை"
+      },
+      {
+        "id": "bank_passbook",
+        "needs_can": false,
+        "requirement_type": "mandatory",
+        "en": "Aadhaar-linked Bank Account Passbook (for claim DBT)",
+        "ta": "ஆதார் இணைக்கப்பட்ட வங்கி கணக்கு புத்தகம்"
+      },
+      {
+        "id": "sowing_decl",
+        "needs_can": false,
+        "requirement_type": "conditional",
+        "en": "Sowing Declaration / Tenancy Agreement (if non-loanee or tenant farmer)",
+        "ta": "விதைப்பு அறிவிப்பு / குத்தகை ஒப்பந்தம் (குத்தகைதாரர்களுக்கு)"
+      }
+    ],
+    "source_url": "https://pmfby.gov.in",
+    "evidence_url": "https://pmfby.gov.in",
+    "portal_label": {
+      "en": "PMFBY Official Portal",
+      "ta": "PMFBY அதிகாரப்பூர்வ தளம்"
+    }
+  },
+  {
+    "id": "tn-unemployment-assistance",
+    "level": "state",
+    "category": "skills",
+    "benefit_type": "direct_financial",
+    "operational_status": "active",
+    "applicable_year": "2026–27",
+    "verification_status": "verified",
+    "last_verified": "2026-12-26",
+    "official_name": {
+      "en": "Tamil Nadu Unemployment Assistance Scheme",
+      "ta": "தமிழ்நாடு வேலையின்மை உதவித்தொகைத் திட்டம்"
+    },
+    "name": {
+      "en": "TN Unemployment Assistance",
+      "ta": "TN வேலையின்மை உதவித்தொகை"
+    },
+    "department": {
+      "en": "Department of Employment and Training, Govt. of Tamil Nadu",
+      "ta": "வேலைவாய்ப்பு மற்றும் பயிற்சித் துறை, தமிழ்நாடு அரசு"
+    },
+    "benefit": {
+      "en": "General: ₹200 (10th fail) / ₹300 (10th) / ₹400 (12th) / ₹600 (Degree) per month. Differently Abled: ₹600 (up to 10th) / ₹750 (12th) / ₹1,000 (Degree) per month",
+      "ta": "பொது: ₹200 (10th தோல்வி) / ₹300 (10th) / ₹400 (12th) / ₹600 (பட்டம்). மாற்றுத்திறனாளி: ₹600 / ₹750 / ₹1,000 மாதம்"
+    },
+    "summary": {
+      "en": "Monthly financial assistance for registered unemployed job seekers on Tamil Nadu's live Employment Exchange register.",
+      "ta": "தமிழ்நாடு வேலைவாய்ப்பு அலுவலகத்தில் பதிவு செய்து காத்திருக்கும் வேலையில்லா இளைஞர்களுக்கான மாதாந்திர உதவித்தொகை."
+    },
+    "eligibility_rules": {
+      "min_age": 18,
+      "max_age": 60,
+      "genders": ["female", "male", "other"],
+      "occupations": ["unemployed"],
+      "max_income_bracket": "below_1l",
+      "requires_tn_certificate": true,
+      "follow_up_ids": ["tn_resident", "employment_exchange_5yr"]
+    },
+    "eligibility_notes": {
+      "en": "General: live Employment Exchange registration active ≥ 5 years, age ≤ 40 (SC/ST ≤ 45), family income ≤ ₹72,000/year, NOT a full-time student. Differently Abled: live register ≥ 1 year with NO age or income cap (confirm directly at Employment Office).",
+      "ta": "பொது: வேலைவாய்ப்பு அலுவலகப் பதிவு ≥ 5 ஆண்டுகள், வயது ≤ 40 (SC/ST ≤ 45), ஆண்டு வருமானம் ≤ ₹72,000, முழுநேர மாணவர் அல்ல. மாற்றுத்திறனாளி: ≥ 1 ஆண்டு பதிவு, வயது/வருமான வரம்பு இல்லை."
+    },
+    "exclusions": {
+      "en": [
+        "General applicants with family income exceeding ₹72,000/year",
+        "Full-time regular students or currently employed individuals",
+        "Lapsed/unrenewed Employment Exchange registrations"
+      ],
+      "ta": [
+        "பொதுப் பிரிவில் ஆண்டு வருமானம் ₹72,000-க்கு மேல்",
+        "முழுநேர மாணவர்கள் அல்லது தற்போதைய பணியாளர்கள்",
+        "புதுப்பிக்கப்படாத வேலைவாய்ப்பு அலுவலகப் பதிவுகள்"
+      ]
+    },
+    "application_process": {
+      "en": "Maintain your live registration on tnvelaivaaippu.gov.in. Download the Unemployment Assistance form or collect it from your District Employment and Career Guidance Centre and submit with supporting documents.",
+      "ta": "tnvelaivaaippu.gov.in தளத்தில் பதிவைப் புதுப்பித்து வைத்திருங்கள். மாவட்ட வேலைவாய்ப்பு அலுவலகத்திலிருந்து விண்ணப்பப் படிவத்தைப் பெற்று ஆவணங்களுடன் சமர்ப்பிக்கவும்."
+    },
+    "verification_note": {
+      "en": "Verified against Dept. of Employment & Training (tnvelaivaaippu.gov.in) slab amounts. Differently-abled applicants have relaxed age/income rules (confirm at District Employment Office).",
+      "ta": "வேலைவாய்ப்பு மற்றும் பயிற்சித் துறையுடன் (tnvelaivaaippu.gov.in) சரிபார்க்கப்பட்டது. மாற்றுத்திறனாளிகளுக்கு வயது/வருமான விலக்கு உண்டு."
+    },
+    "required_documents": [
+      {
+        "id": "emp_id",
+        "needs_can": false,
+        "requirement_type": "mandatory",
+        "en": "Employment Exchange Registration Card (live, renewed)",
+        "ta": "வேலைவாய்ப்பு அலுவலகப் பதிவு அட்டை (புதுப்பிக்கப்பட்டது)"
+      },
+      {
+        "id": "edu_certs",
+        "needs_can": false,
+        "requirement_type": "mandatory",
+        "en": "Educational Qualification Certificates (10th / 12th / Degree)",
+        "ta": "கல்வித் தகுதிச் சான்றிதழ்கள் (10 / 12 / பட்டம்)"
+      },
+      {
+        "id": "income_cert",
+        "needs_can": true,
+        "requirement_type": "mandatory",
+        "en": "Income Certificate (≤ ₹72,000/yr for general; exempt for differently abled)",
+        "ta": "வருமானச் சான்றிதழ் (பொதுப் பிரிவுக்கு ≤ ₹72,000)"
+      },
+      {
+        "id": "bank_passbook",
+        "needs_can": false,
+        "requirement_type": "mandatory",
+        "en": "Bank Account Passbook (Aadhaar-linked for DBT)",
+        "ta": "ஆதார் இணைக்கப்பட்ட வங்கி கணக்கு புத்தகம்"
+      },
+      {
+        "id": "udid_card",
+        "needs_can": false,
+        "requirement_type": "conditional",
+        "en": "UDID / Disability Card (for differently-abled tier & exemptions)",
+        "ta": "UDID / மாற்றுத்திறனாளி அட்டை (மாற்றுத்திறனாளிப் பிரிவிற்கு)"
+      }
+    ],
+    "source_url": "https://www.tnvelaivaaippu.gov.in",
+    "evidence_url": "https://www.tnvelaivaaippu.gov.in",
+    "portal_label": {
+      "en": "TN Employment Portal",
+      "ta": "TN வேலைவாய்ப்புத் துறை தளம்"
+    }
   }
 ]

@@ -13,6 +13,7 @@ import {
   Accessibility,
   FileText,
   Award,
+  Baby,
   CheckCircle2,
   ClipboardList,
   SlidersHorizontal,
@@ -36,6 +37,7 @@ const CATEGORY_META = {
   senior_welfare: { Icon: HandHeart, accent: 'bg-teal-50 text-[#0F5C5C]' },
   disability_welfare: { Icon: Accessibility, accent: 'bg-emerald-50 text-[#0F5C5C]' },
   land_records: { Icon: FileText, accent: 'bg-indigo-50 text-indigo-800' },
+  maternity_child: { Icon: Baby, accent: 'bg-amber-50 text-[#9A6700]' },
 };
 
 function WelfareHeroIllustration() {
